@@ -26,8 +26,8 @@ Recipe _recipe({
 
 void main() {
   group("بيانات الوصفات", () {
-    test("فيه 12 وصفة على الأقل وكلها كاملة البيانات", () {
-      expect(kRecipes.length, greaterThanOrEqualTo(12));
+    test("فيه 30 وصفة وكلها كاملة البيانات", () {
+      expect(kRecipes.length, 30);
       for (final Recipe recipe in kRecipes) {
         expect(recipe.title, isNotEmpty);
         expect(RecipeCategory.all, contains(recipe.category));
@@ -42,6 +42,81 @@ void main() {
       final Set<String> ids =
           kRecipes.map((Recipe recipe) => recipe.id).toSet();
       expect(ids.length, kRecipes.length);
+    });
+
+    test("كل وصفة ليها سر طعم ولمحة محلية واحدة على الأقل", () {
+      for (final Recipe recipe in kRecipes) {
+        expect(recipe.secretTip.trim(), isNotEmpty, reason: recipe.id);
+        expect(recipe.tags, isNotEmpty, reason: recipe.id);
+        expect(recipe.tags.toSet().length, recipe.tags.length,
+            reason: recipe.id);
+        for (final String tag in recipe.tags) {
+          expect(RecipeTag.all, contains(tag), reason: recipe.id);
+        }
+      }
+    });
+
+    test("التصنيفات تكفي أسبوع 21 خانة من غير تكرار إجباري", () {
+      int count(String category) =>
+          kRecipes.where((Recipe recipe) => recipe.category == category).length;
+
+      expect(count(RecipeCategory.breakfast), greaterThanOrEqualTo(7));
+      expect(count(RecipeCategory.lunch), greaterThanOrEqualTo(7));
+      expect(count(RecipeCategory.dinner), greaterThanOrEqualTo(7));
+      expect(count(RecipeCategory.dessert), greaterThanOrEqualTo(3));
+    });
+
+    test("وحدات المكونات الأساسية ثابتة عبر الوصفات القديمة والجديدة", () {
+      const Map<String, Set<String>> canonicalUnits = <String, Set<String>>{
+        "بصل": <String>{"حبة"},
+        "ثوم": <String>{"فص"},
+        "لبن": <String>{"لتر"},
+        "سمنة": <String>{"معلقة كبيرة"},
+        "بيض": <String>{"حبة"},
+        "طماطم": <String>{"حبة", "كيلو"},
+        "رز": <String>{"كوباية"},
+        "فراخ": <String>{"حبة"},
+        "سمك": <String>{"حبة"},
+        "لحمة": <String>{"جرام"},
+        "لحمة مفرومة": <String>{"جرام"},
+        "عيش بلدي": <String>{"رغيف"},
+      };
+
+      for (final Recipe recipe in kRecipes) {
+        for (final Ingredient ingredient in recipe.ingredients) {
+          final Set<String>? allowed = canonicalUnits[ingredient.name];
+          if (allowed != null) {
+            expect(allowed, contains(ingredient.unit),
+                reason: "${recipe.id}: ${ingredient.name}");
+          }
+          expect(ingredient.quantity, greaterThan(0),
+              reason: "${recipe.id}: ${ingredient.name}");
+          expect(ingredient.unit.trim(), isNotEmpty,
+              reason: "${recipe.id}: ${ingredient.name}");
+        }
+      }
+    });
+
+    test("المشتريات بتجمع بين وصفة قديمة ووصفة جديدة بنفس الوحدة", () {
+      final List<ShoppingItem> items = aggregateShoppingList(<Recipe>[
+        recipeById("ful-medames")!,
+        recipeById("taamia")!,
+        recipeById("shakshuka")!,
+        recipeById("eggs-basturma")!,
+        recipeById("koshari")!,
+        recipeById("toasted-pasta")!,
+      ]);
+
+      ShoppingItem item(String name, String unit) => items.firstWhere(
+            (ShoppingItem item) => item.name == name && item.unit == unit,
+          );
+
+      expect(item("عيش بلدي", "رغيف").quantity, 10);
+      expect(item("عيش بلدي", "رغيف").times, 3);
+      expect(item("بيض", "حبة").quantity, 8);
+      expect(item("بيض", "حبة").times, 2);
+      expect(item("طماطم", "كيلو").quantity, 2);
+      expect(item("طماطم", "كيلو").times, 2);
     });
 
     test("البحث بيشتغل بالاسم وبالمكونات", () {

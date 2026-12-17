@@ -11,6 +11,11 @@ const List<Recipe> kRecipes = <Recipe>[
     difficulty: "سهلة",
     servings: 2,
     colorValue: 0xFFB5651D,
+    imageUrl:
+        "https://images.pexels.com/photos/5191847/pexels-photo-5191847.jpeg?auto=compress&cs=tinysrgb&w=800",
+    secretTip:
+        "اهرِس نص الفول بس وسيب الباقي حبّات، والطحينة تتقلب بليمون ومية ساقعة عشان تبقى كريمية ومش تقيلة.",
+    tags: <String>[RecipeTag.economical, RecipeTag.quick],
     ingredients: <Ingredient>[
       Ingredient(name: "فول مدمس", quantity: 1, unit: "علبة"),
       Ingredient(name: "طحينة", quantity: 2, unit: "معلقة كبيرة"),
@@ -39,6 +44,11 @@ const List<Recipe> kRecipes = <Recipe>[
     difficulty: "سهلة",
     servings: 2,
     colorValue: 0xFFC0392B,
+    imageUrl:
+        "https://images.pexels.com/photos/6275109/pexels-photo-6275109.jpeg?auto=compress&cs=tinysrgb&w=800",
+    secretTip:
+        "سيب الصلصة تتسبك على مهلها قبل البيض، وطلّعها والصفار لسه طري عشان يتغمس بالعيش.",
+    tags: <String>[RecipeTag.quick, RecipeTag.light, RecipeTag.economical],
     ingredients: <Ingredient>[
       Ingredient(name: "بيض", quantity: 4, unit: "حبة"),
       Ingredient(name: "طماطم", quantity: 3, unit: "حبة"),
@@ -67,6 +77,11 @@ const List<Recipe> kRecipes = <Recipe>[
     difficulty: "سهلة",
     servings: 1,
     colorValue: 0xFFD4A017,
+    imageUrl:
+        "https://images.pexels.com/photos/28286256/pexels-photo-28286256.jpeg?auto=compress&cs=tinysrgb&w=800",
+    secretTip:
+        "التمر يتحط في الآخر عشان حلاوته تبان، ورشة القرفة على الوش بتفرق أكتر من اللي جوه.",
+    tags: <String>[RecipeTag.quick, RecipeTag.light],
     ingredients: <Ingredient>[
       Ingredient(name: "شوفان", quantity: 0.5, unit: "كوباية"),
       Ingredient(name: "لبن", quantity: 0.25, unit: "لتر"),
@@ -90,6 +105,15 @@ const List<Recipe> kRecipes = <Recipe>[
     difficulty: "متوسطة",
     servings: 4,
     colorValue: 0xFFA04000,
+    imageUrl:
+        "https://images.pexels.com/photos/10445962/pexels-photo-10445962.jpeg?auto=compress&cs=tinysrgb&w=800",
+    secretTip:
+        "البصل يتحمر على نار متوسطة ويتصفى كويس، وزيت تحميره هو اللي يدي الصلصة والدقة روح الكشري.",
+    tags: <String>[
+      RecipeTag.economical,
+      RecipeTag.fridayMeal,
+      RecipeTag.gathering
+    ],
     ingredients: <Ingredient>[
       Ingredient(name: "عدس بجبة", quantity: 1, unit: "كوباية"),
       Ingredient(name: "رز", quantity: 1, unit: "كوباية"),
@@ -120,6 +144,11 @@ const List<Recipe> kRecipes = <Recipe>[
     difficulty: "متوسطة",
     servings: 4,
     colorValue: 0xFF1E8449,
+    imageUrl:
+        "https://images.pexels.com/photos/17696680/pexels-photo-17696680.jpeg?auto=compress&cs=tinysrgb&w=800",
+    secretTip:
+        "الملوخية ما تغليش بعد الطشة؛ الطشة تبقى سخنة وتتقلب مرة واحدة وتتقدم على طول.",
+    tags: <String>[RecipeTag.fridayMeal, RecipeTag.gathering],
     ingredients: <Ingredient>[
       Ingredient(name: "فراخ", quantity: 1, unit: "حبة", note: "مقطعة"),
       Ingredient(name: "ملوخية", quantity: 500, unit: "جرام", note: "مفرومة"),
@@ -147,6 +176,11 @@ const List<Recipe> kRecipes = <Recipe>[
     difficulty: "محتاجة صبر",
     servings: 6,
     colorValue: 0xFF229954,
+    imageUrl:
+        "https://images.pexels.com/photos/32604525/pexels-photo-32604525.jpeg?auto=compress&cs=tinysrgb&w=800",
+    secretTip:
+        "الخلطة ما تتعجنش جامد، والرز يبقى مفلفل جوه الورقة مش معجن، والسقي ما يعديش آخر صف.",
+    tags: <String>[RecipeTag.fridayMeal, RecipeTag.gathering],
     ingredients: <Ingredient>[
       Ingredient(name: "كرنب", quantity: 1, unit: "حبة", note: "متوسطة"),
       Ingredient(name: "رز", quantity: 2, unit: "كوباية"),
@@ -177,6 +211,11 @@ const List<Recipe> kRecipes = <Recipe>[
     difficulty: "متوسطة",
     servings: 3,
     colorValue: 0xFF2471A3,
+    imageUrl:
+        "https://images.pexels.com/photos/5863618/pexels-photo-5863618.jpeg?auto=compress&cs=tinysrgb&w=800",
+    secretTip:
+        "الردة تبقى طبقة خفيفة والصاج سخن قبل السمك، والليمون يتحط بعد الشوي عشان القشرة تقرمش.",
+    tags: <String>[RecipeTag.light, RecipeTag.gathering],
     ingredients: <Ingredient>[
       Ingredient(name: "سمك", quantity: 3, unit: "حبة", note: "بلطي أو بوري"),
       Ingredient(name: "ردة", quantity: 1, unit: "كوباية"),
@@ -205,6 +244,11 @@ const List<Recipe> kRecipes = <Recipe>[
     difficulty: "متوسطة",
     servings: 6,
     colorValue: 0xFFCA6F1E,
+    imageUrl:
+        "https://images.pexels.com/photos/4378158/pexels-photo-4378158.jpeg?auto=compress&cs=tinysrgb&w=800",
+    secretTip:
+        "البشاميل يبقى سايب سنة لأنه هيتقل في الفرن، وسيب الصينية تهدى قبل التقطيع عشان القطعة تطلع متماسكة.",
+    tags: <String>[RecipeTag.fridayMeal, RecipeTag.gathering],
     ingredients: <Ingredient>[
       Ingredient(name: "مكرونة", quantity: 500, unit: "جرام", note: "قلم"),
       Ingredient(name: "لحمة مفرومة", quantity: 500, unit: "جرام"),
@@ -235,6 +279,11 @@ const List<Recipe> kRecipes = <Recipe>[
     difficulty: "سهلة",
     servings: 4,
     colorValue: 0xFFE67E22,
+    imageUrl:
+        "https://images.pexels.com/photos/15108372/pexels-photo-15108372.jpeg?auto=compress&cs=tinysrgb&w=800",
+    secretTip:
+        "طشة الثوم والسمنة في الآخر هي اللي بتخلي العدس شوربة بيت، وعصرة الليمون على الطبق نفسه.",
+    tags: <String>[RecipeTag.economical, RecipeTag.light],
     ingredients: <Ingredient>[
       Ingredient(name: "عدس أصفر", quantity: 2, unit: "كوباية"),
       Ingredient(name: "جزر", quantity: 1, unit: "حبة"),
@@ -264,6 +313,11 @@ const List<Recipe> kRecipes = <Recipe>[
     difficulty: "محتاجة صبر",
     servings: 4,
     colorValue: 0xFFB7950B,
+    imageUrl:
+        "https://images.pexels.com/photos/29473854/pexels-photo-29473854.jpeg?auto=compress&cs=tinysrgb&w=800",
+    secretTip:
+        "الراحة بين كل فردة والتانية أهم من قوة الإيد، والسمنة البلدي لازم توصل لكل طبقة عشان يورق وينفخ.",
+    tags: <String>[RecipeTag.fridayMeal, RecipeTag.gathering],
     ingredients: <Ingredient>[
       Ingredient(name: "دقيق", quantity: 1, unit: "كيلو"),
       Ingredient(name: "مية", quantity: 2, unit: "كوباية", note: "دافية للعجن"),
@@ -292,6 +346,11 @@ const List<Recipe> kRecipes = <Recipe>[
     difficulty: "سهلة",
     servings: 2,
     colorValue: 0xFF148F77,
+    imageUrl:
+        "https://images.pexels.com/photos/19572489/pexels-photo-19572489.jpeg?auto=compress&cs=tinysrgb&w=800",
+    secretTip:
+        "صفّي التونة كويس والدريسينج يتحط قبل الأكل على طول، عشان الخس يفضل مقرمش ومش دبلان.",
+    tags: <String>[RecipeTag.quick, RecipeTag.light],
     ingredients: <Ingredient>[
       Ingredient(name: "تونة", quantity: 1, unit: "علبة"),
       Ingredient(name: "خس", quantity: 0.5, unit: "رأس"),
@@ -320,6 +379,11 @@ const List<Recipe> kRecipes = <Recipe>[
     difficulty: "متوسطة",
     servings: 4,
     colorValue: 0xFF935116,
+    imageUrl:
+        "https://images.pexels.com/photos/28241717/pexels-photo-28241717.jpeg?auto=compress&cs=tinysrgb&w=800",
+    secretTip:
+        "اللحمة فيها نسبة دهن صغيرة والبصل يتصفى من ميته، عشان العيش يقرمش ومش يعجن من جوه.",
+    tags: <String>[RecipeTag.gathering, RecipeTag.economical],
     ingredients: <Ingredient>[
       Ingredient(name: "لحمة مفرومة", quantity: 500, unit: "جرام"),
       Ingredient(name: "عيش بلدي", quantity: 4, unit: "رغيف"),
@@ -348,6 +412,11 @@ const List<Recipe> kRecipes = <Recipe>[
     difficulty: "سهلة",
     servings: 6,
     colorValue: 0xFFAF601A,
+    imageUrl:
+        "https://images.pexels.com/photos/38954952/pexels-photo-38954952.jpeg?auto=compress&cs=tinysrgb&w=800",
+    secretTip:
+        "اللبن يبقى سخن والرقاق يشربه على مهله، والقشطة على الوش بس عشان تحمّر وتعمل طبقة غنية.",
+    tags: <String>[RecipeTag.gathering, RecipeTag.ramadanDesserts],
     ingredients: <Ingredient>[
       Ingredient(name: "رقاق", quantity: 1, unit: "عبوة", note: "أو كرواسون"),
       Ingredient(name: "لبن", quantity: 1, unit: "لتر"),
@@ -375,6 +444,11 @@ const List<Recipe> kRecipes = <Recipe>[
     difficulty: "سهلة",
     servings: 4,
     colorValue: 0xFF7D6608,
+    imageUrl:
+        "https://images.pexels.com/photos/25522829/pexels-photo-25522829.jpeg?auto=compress&cs=tinysrgb&w=800",
+    secretTip:
+        "التقليب على نار هادية هو السر، والنشا يتدوب في لبن ساقع ويتحط في الآخر عشان القوام يبقى ناعم مش مكلكع.",
+    tags: <String>[RecipeTag.economical, RecipeTag.ramadanDesserts],
     ingredients: <Ingredient>[
       Ingredient(name: "رز", quantity: 0.5, unit: "كوباية"),
       Ingredient(name: "لبن", quantity: 1, unit: "لتر"),
@@ -400,6 +474,11 @@ const List<Recipe> kRecipes = <Recipe>[
     difficulty: "متوسطة",
     servings: 8,
     colorValue: 0xFFD68910,
+    imageUrl:
+        "https://images.pexels.com/photos/29012090/pexels-photo-29012090.jpeg?auto=compress&cs=tinysrgb&w=800",
+    secretTip:
+        "ما تعجنش السميد كتير، والشربات دافي والبسبوسة سخنة؛ واحدة فيهم باردة تبوظ الشرب كله.",
+    tags: <String>[RecipeTag.ramadanDesserts, RecipeTag.gathering],
     ingredients: <Ingredient>[
       Ingredient(name: "سميد", quantity: 2, unit: "كوباية"),
       Ingredient(name: "سكر", quantity: 1, unit: "كوباية"),
@@ -416,6 +495,496 @@ const List<Recipe> kRecipes = <Recipe>[
       "قطّعها مربعات وحط لوزة على كل مربع.",
       "اخبزها في فرن متوسط 30 دقيقة لحد ما تحمّر.",
       "اسقيها بالشربات الدافي وسيبها تشربه قبل التقديم.",
+    ],
+  ),
+  Recipe(
+    id: "taamia",
+    title: "طعمية بيتي مقرمشة",
+    category: RecipeCategory.breakfast,
+    minutes: 45,
+    calories: 380,
+    difficulty: "متوسطة",
+    servings: 4,
+    colorValue: 0xFF558B2F,
+    imageUrl:
+        "https://images.pexels.com/photos/6275189/pexels-photo-6275189.jpeg?auto=compress&cs=tinysrgb&w=800",
+    secretTip:
+        "الفول يتصفى من المية على الآخر والخضرة ما تزودش، عشان الطعمية تقرمش وما تفكش في الزيت.",
+    tags: <String>[RecipeTag.economical, RecipeTag.gathering],
+    ingredients: <Ingredient>[
+      Ingredient(name: "فول مدشوش", quantity: 2, unit: "كوباية", note: "منقوع"),
+      Ingredient(name: "كرات", quantity: 1, unit: "حزمة"),
+      Ingredient(name: "بقدونس", quantity: 1, unit: "حزمة"),
+      Ingredient(name: "كزبرة خضرا", quantity: 1, unit: "حزمة"),
+      Ingredient(name: "بصل", quantity: 1, unit: "حبة"),
+      Ingredient(name: "ثوم", quantity: 4, unit: "فص"),
+      Ingredient(name: "كمون", quantity: 1, unit: "معلقة صغيرة"),
+      Ingredient(name: "كزبرة ناشفة", quantity: 1, unit: "معلقة كبيرة"),
+      Ingredient(name: "ملح", quantity: 1, unit: "معلقة صغيرة"),
+      Ingredient(name: "زيت", quantity: 8, unit: "معلقة كبيرة", note: "للقلي"),
+      Ingredient(name: "عيش بلدي", quantity: 4, unit: "رغيف"),
+    ],
+    steps: <String>[
+      "انقع الفول المدشوش من بالليل، وبعدين صفّيه كويس جدًا من المية.",
+      "اضرب الفول مع الكرات والخضرة والبصل والثوم على دفعات لحد ما يبقى عجينة خشنة.",
+      "تبّل بالكمون والكزبرة والملح وسيب العجينة ترتاح ربع ساعة في التلاجة.",
+      "شكّل أقراص صغيرة واقليها في زيت سخن لحد ما تحمّر وتقرمش.",
+      "طلّعها على ورق مطبخ وقدّمها سخنة في العيش البلدي.",
+    ],
+  ),
+  Recipe(
+    id: "eggs-basturma",
+    title: "بيض بالبسطرمة",
+    category: RecipeCategory.breakfast,
+    minutes: 15,
+    calories: 420,
+    difficulty: "سهلة",
+    servings: 2,
+    colorValue: 0xFFAD1457,
+    secretTip:
+        "البسطرمة تتشوح ثواني بس في السمنة، لأنها لو قعدت على النار هتنشف وملحها هيزيد.",
+    tags: <String>[RecipeTag.quick],
+    ingredients: <Ingredient>[
+      Ingredient(name: "بيض", quantity: 4, unit: "حبة"),
+      Ingredient(name: "بسطرمة", quantity: 100, unit: "جرام"),
+      Ingredient(name: "سمنة", quantity: 1, unit: "معلقة كبيرة"),
+      Ingredient(name: "طماطم", quantity: 1, unit: "حبة"),
+      Ingredient(name: "فلفل أخضر", quantity: 1, unit: "حبة"),
+      Ingredient(name: "فلفل أسود", quantity: 0.5, unit: "معلقة صغيرة"),
+      Ingredient(name: "عيش بلدي", quantity: 2, unit: "رغيف"),
+    ],
+    steps: <String>[
+      "شوّح البسطرمة في السمنة ثواني لحد ما ريحتها تطلع.",
+      "ضيف الفلفل والطماطم وقلّب دقيقتين.",
+      "اكسر البيض فوقها وهدّي النار وغطي الطاسة لحد ما يستوي على ذوقك.",
+      "رش فلفل أسود وقدّمه في الطاسة مع العيش.",
+    ],
+  ),
+  Recipe(
+    id: "cottage-cheese-salad",
+    title: "جبنة قريش بالخضار",
+    category: RecipeCategory.breakfast,
+    minutes: 10,
+    calories: 260,
+    difficulty: "سهلة",
+    servings: 2,
+    colorValue: 0xFF00897B,
+    imageUrl:
+        "https://images.pexels.com/photos/4198141/pexels-photo-4198141.jpeg?auto=compress&cs=tinysrgb&w=800",
+    secretTip:
+        "الجبنة تتفتت بالإيد مش بالسكينة، والطماطم تتحط آخر حاجة عشان ما تنزلش ميتها في الطبق.",
+    tags: <String>[RecipeTag.light, RecipeTag.quick, RecipeTag.economical],
+    ingredients: <Ingredient>[
+      Ingredient(name: "جبنة قريش", quantity: 250, unit: "جرام"),
+      Ingredient(name: "طماطم", quantity: 2, unit: "حبة"),
+      Ingredient(name: "خيار", quantity: 2, unit: "حبة"),
+      Ingredient(name: "بصل", quantity: 1, unit: "حبة", note: "حمرا صغيرة"),
+      Ingredient(name: "بقدونس", quantity: 0.5, unit: "حزمة", note: "مفروم"),
+      Ingredient(name: "زيت زيتون", quantity: 1, unit: "معلقة كبيرة"),
+      Ingredient(name: "كمون", quantity: 0.5, unit: "معلقة صغيرة"),
+      Ingredient(name: "عيش بلدي", quantity: 2, unit: "رغيف"),
+    ],
+    steps: <String>[
+      "فتّت الجبنة القريش بإيدك في طبق واسع.",
+      "قطّع الطماطم والخيار والبصل وضيفهم مع البقدونس.",
+      "رش الكمون وزيت الزيتون وقلّب خفيف.",
+      "قدّمها على طول مع العيش البلدي.",
+    ],
+  ),
+  Recipe(
+    id: "vegetable-omelette",
+    title: "عجة بيض بالخضار",
+    category: RecipeCategory.breakfast,
+    minutes: 25,
+    calories: 330,
+    difficulty: "سهلة",
+    servings: 3,
+    colorValue: 0xFFF9A825,
+    imageUrl:
+        "https://images.pexels.com/photos/5639255/pexels-photo-5639255.jpeg?auto=compress&cs=tinysrgb&w=800",
+    secretTip:
+        "معلقتين الدقيق هما اللي بيمسكوا العجة وبيخلوها تتقلب قطعة واحدة من غير ما تتكسر.",
+    tags: <String>[RecipeTag.economical, RecipeTag.light],
+    ingredients: <Ingredient>[
+      Ingredient(name: "بيض", quantity: 6, unit: "حبة"),
+      Ingredient(name: "بصل", quantity: 1, unit: "حبة"),
+      Ingredient(name: "طماطم", quantity: 2, unit: "حبة"),
+      Ingredient(name: "فلفل أخضر", quantity: 1, unit: "حبة"),
+      Ingredient(name: "بقدونس", quantity: 0.5, unit: "حزمة", note: "مفروم"),
+      Ingredient(name: "دقيق", quantity: 2, unit: "معلقة كبيرة"),
+      Ingredient(name: "زيت", quantity: 2, unit: "معلقة كبيرة"),
+      Ingredient(name: "كمون", quantity: 0.5, unit: "معلقة صغيرة"),
+      Ingredient(name: "ملح", quantity: 0.5, unit: "معلقة صغيرة"),
+      Ingredient(name: "فلفل أسود", quantity: 0.5, unit: "معلقة صغيرة"),
+    ],
+    steps: <String>[
+      "شوّح البصل والفلفل والطماطم في الزيت لحد ما يدبلوا وميتهم تنشف.",
+      "اخفق البيض مع الدقيق والبقدونس والبهارات.",
+      "صب البيض على الخضار وهدّي النار وغطي الطاسة.",
+      "لما الوش يمسك اقلبها على طبق ورجعها تكمل سواها دقيقتين.",
+      "قطّعها مثلثات وقدّمها دافية.",
+    ],
+  ),
+  Recipe(
+    id: "bamia-meat",
+    title: "بامية باللحمة",
+    category: RecipeCategory.lunch,
+    minutes: 75,
+    calories: 560,
+    difficulty: "متوسطة",
+    servings: 4,
+    colorValue: 0xFF33691E,
+    imageUrl:
+        "https://images.pexels.com/photos/6063320/pexels-photo-6063320.jpeg?auto=compress&cs=tinysrgb&w=800",
+    secretTip:
+        "عصرة الليمون مع البامية من الأول بتحافظ على لونها وبتقلل لزوجتها، والطشة في الآخر بتكمل الطعم.",
+    tags: <String>[RecipeTag.fridayMeal, RecipeTag.gathering],
+    ingredients: <Ingredient>[
+      Ingredient(name: "لحمة", quantity: 500, unit: "جرام", note: "قطع"),
+      Ingredient(name: "بامية", quantity: 500, unit: "جرام"),
+      Ingredient(name: "طماطم", quantity: 1, unit: "كيلو"),
+      Ingredient(name: "بصل", quantity: 1, unit: "حبة"),
+      Ingredient(name: "ثوم", quantity: 6, unit: "فص"),
+      Ingredient(name: "سمنة", quantity: 1, unit: "معلقة كبيرة"),
+      Ingredient(name: "كزبرة ناشفة", quantity: 1, unit: "معلقة كبيرة"),
+      Ingredient(name: "ليمون", quantity: 1, unit: "حبة", note: "عصير"),
+      Ingredient(name: "ملح", quantity: 1, unit: "معلقة صغيرة"),
+      Ingredient(name: "فلفل أسود", quantity: 0.5, unit: "معلقة صغيرة"),
+    ],
+    steps: <String>[
+      "شوّح اللحمة مع البصلة في السمنة لحد ما تاخد لون.",
+      "ضيف عصير الطماطم وسيب اللحمة تستوي على نار هادية.",
+      "ضيف البامية وعصير الليمون وسيبها تستوي من غير تقليب كتير.",
+      "اعمل طشة ثوم وكزبرة وحطها على الوش في الآخر.",
+      "قدّمها مع رز أبيض بالشعرية.",
+    ],
+  ),
+  Recipe(
+    id: "fatta-meat",
+    title: "فتة لحمة بالخل والثوم",
+    category: RecipeCategory.lunch,
+    minutes: 75,
+    calories: 780,
+    difficulty: "متوسطة",
+    servings: 6,
+    colorValue: 0xFF6D4C41,
+    imageUrl:
+        "https://images.pexels.com/photos/18698240/pexels-photo-18698240.jpeg?auto=compress&cs=tinysrgb&w=800",
+    secretTip:
+        "العيش يتحمص بالسمنة ويتسقي شوربة على القد، عشان يفضل فيه قرمشة ومش يبقى عجينة.",
+    tags: <String>[RecipeTag.fridayMeal, RecipeTag.gathering],
+    ingredients: <Ingredient>[
+      Ingredient(name: "لحمة", quantity: 750, unit: "جرام", note: "قطع"),
+      Ingredient(name: "رز", quantity: 2, unit: "كوباية"),
+      Ingredient(name: "عيش بلدي", quantity: 3, unit: "رغيف"),
+      Ingredient(name: "ثوم", quantity: 8, unit: "فص"),
+      Ingredient(name: "خل", quantity: 0.5, unit: "كوباية"),
+      Ingredient(name: "سمنة", quantity: 2, unit: "معلقة كبيرة"),
+      Ingredient(name: "طماطم", quantity: 0.5, unit: "كيلو", note: "للصلصة"),
+      Ingredient(name: "ملح", quantity: 1, unit: "معلقة صغيرة"),
+      Ingredient(name: "فلفل أسود", quantity: 1, unit: "معلقة صغيرة"),
+    ],
+    steps: <String>[
+      "اسلق اللحمة واعمل شوربة غنية، وبعدين حمّر اللحمة في سمنة.",
+      "حمّص العيش المقطع بالسمنة لحد ما يقرمش.",
+      "اسلق الرز بشوربة اللحمة.",
+      "اعمل صلصة طماطم، وطشة ثوم وخل لوحدها.",
+      "رتّب الطبق: عيش متسقي شوربة، رز، صلصة، لحمة، وطشة الخل والثوم على الوش.",
+    ],
+  ),
+  Recipe(
+    id: "yogurt-grilled-chicken",
+    title: "فراخ مشوية بالزبادي",
+    category: RecipeCategory.lunch,
+    minutes: 55,
+    calories: 520,
+    difficulty: "سهلة",
+    servings: 4,
+    colorValue: 0xFFEF6C00,
+    imageUrl:
+        "https://images.pexels.com/photos/35001781/pexels-photo-35001781.jpeg?auto=compress&cs=tinysrgb&w=800",
+    secretTip:
+        "التتبيلة من بالليل هي الفرق كله، والزبادي بيخلي الفراخ طرية حتى لو قعدت في الفرن زيادة شوية.",
+    tags: <String>[RecipeTag.gathering, RecipeTag.light],
+    ingredients: <Ingredient>[
+      Ingredient(name: "فراخ", quantity: 1, unit: "حبة", note: "مقطعة"),
+      Ingredient(name: "زبادي", quantity: 1, unit: "كوباية"),
+      Ingredient(name: "ليمون", quantity: 1, unit: "حبة", note: "عصير"),
+      Ingredient(name: "ثوم", quantity: 6, unit: "فص"),
+      Ingredient(name: "بهارات مشكلة", quantity: 1, unit: "معلقة كبيرة"),
+      Ingredient(name: "بابريكا", quantity: 1, unit: "معلقة صغيرة"),
+      Ingredient(name: "زيت", quantity: 2, unit: "معلقة كبيرة"),
+      Ingredient(name: "ملح", quantity: 1, unit: "معلقة صغيرة"),
+      Ingredient(name: "فلفل أسود", quantity: 0.5, unit: "معلقة صغيرة"),
+    ],
+    steps: <String>[
+      "اخلط الزبادي والليمون والثوم والبهارات وتبّل الفراخ من بالليل.",
+      "طلّع الفراخ من التلاجة قبل الشوي بنص ساعة.",
+      "اشويها في فرن سخن أو على الشواية وقلّبها لحد ما تستوي وتحمّر.",
+      "سيبها ترتاح عشر دقائق قبل التقطيع عشان تفضل طرية.",
+      "قدّمها مع رز أو عيش وسلطة وطحينة.",
+    ],
+  ),
+  Recipe(
+    id: "moussaka",
+    title: "مسقعة باللحمة المفرومة",
+    category: RecipeCategory.lunch,
+    minutes: 70,
+    calories: 620,
+    difficulty: "متوسطة",
+    servings: 5,
+    colorValue: 0xFF5E35B1,
+    imageUrl:
+        "https://images.pexels.com/photos/29535638/pexels-photo-29535638.jpeg?auto=compress&cs=tinysrgb&w=800",
+    secretTip:
+        "الباذنجان يترش ملح ويتصفى قبل القلي، كده يشرب زيت أقل والمسقعة ما تبقاش تقيلة.",
+    tags: <String>[RecipeTag.gathering, RecipeTag.economical],
+    ingredients: <Ingredient>[
+      Ingredient(name: "باذنجان", quantity: 4, unit: "حبة"),
+      Ingredient(name: "لحمة مفرومة", quantity: 400, unit: "جرام"),
+      Ingredient(name: "طماطم", quantity: 1, unit: "كيلو"),
+      Ingredient(name: "بطاطس", quantity: 2, unit: "حبة"),
+      Ingredient(name: "فلفل أخضر", quantity: 2, unit: "حبة"),
+      Ingredient(name: "بصل", quantity: 1, unit: "حبة"),
+      Ingredient(name: "ثوم", quantity: 4, unit: "فص"),
+      Ingredient(name: "زيت", quantity: 4, unit: "معلقة كبيرة"),
+      Ingredient(name: "خل", quantity: 0.25, unit: "كوباية"),
+      Ingredient(name: "ملح", quantity: 1, unit: "معلقة صغيرة"),
+      Ingredient(name: "فلفل أسود", quantity: 0.5, unit: "معلقة صغيرة"),
+    ],
+    steps: <String>[
+      "قطّع الباذنجان شرائح ورشّه ملح وسيبه يتصفى، وبعدين اقليه أو اشويه.",
+      "اقلي شرائح البطاطس والفلفل خفيف.",
+      "عصّج اللحمة مع البصلة، وبعدين ضيف عصير الطماطم والثوم والخل وسيبها تتسبك.",
+      "رتّب في صينية: بطاطس وباذنجان وفلفل ولحمة بالصلصة على طبقات.",
+      "دخّلها الفرن ربع ساعة تتجانس وتحمّر خفيف من الوش.",
+    ],
+  ),
+  Recipe(
+    id: "singari-fish",
+    title: "سمك سنجاري بالخضار",
+    category: RecipeCategory.lunch,
+    minutes: 45,
+    calories: 450,
+    difficulty: "متوسطة",
+    servings: 3,
+    colorValue: 0xFF0277BD,
+    imageUrl:
+        "https://images.pexels.com/photos/15735639/pexels-photo-15735639.jpeg?auto=compress&cs=tinysrgb&w=800",
+    secretTip:
+        "الخضار يتبل لوحده ويتحط على السمك قبل الفرن على طول، عشان يفضل فريش ومش يدبل زيادة.",
+    tags: <String>[RecipeTag.light, RecipeTag.gathering],
+    ingredients: <Ingredient>[
+      Ingredient(name: "سمك", quantity: 3, unit: "حبة", note: "بوري أو قاروص"),
+      Ingredient(name: "طماطم", quantity: 2, unit: "حبة"),
+      Ingredient(name: "بصل", quantity: 1, unit: "حبة"),
+      Ingredient(name: "فلفل أخضر", quantity: 1, unit: "حبة"),
+      Ingredient(name: "جزر", quantity: 1, unit: "حبة", note: "مبشورة"),
+      Ingredient(name: "ثوم", quantity: 6, unit: "فص"),
+      Ingredient(name: "ليمون", quantity: 2, unit: "حبة"),
+      Ingredient(name: "كمون", quantity: 2, unit: "معلقة صغيرة"),
+      Ingredient(name: "كزبرة ناشفة", quantity: 1, unit: "معلقة كبيرة"),
+      Ingredient(name: "زيت", quantity: 2, unit: "معلقة كبيرة"),
+      Ingredient(name: "ملح", quantity: 1, unit: "معلقة صغيرة"),
+    ],
+    steps: <String>[
+      "افتح السمك من الضهر زي الكتاب ونضّفه وتبّله بليمون وملح وكمون.",
+      "قطّع الخضار صغير وتبّله بالثوم والكزبرة والليمون والزيت.",
+      "حط السمك في صينية ووزّع الخضار على وشه.",
+      "اخبزه في فرن سخن 20 دقيقة لحد ما يستوي والخضار ياخد لون.",
+      "قدّمه مع رز صيادية وسلطة بلدي.",
+    ],
+  ),
+  Recipe(
+    id: "vegetable-soup",
+    title: "شوربة خضار بالشعرية",
+    category: RecipeCategory.dinner,
+    minutes: 35,
+    calories: 260,
+    difficulty: "سهلة",
+    servings: 4,
+    colorValue: 0xFF43A047,
+    imageUrl:
+        "https://images.pexels.com/photos/8992842/pexels-photo-8992842.jpeg?auto=compress&cs=tinysrgb&w=800",
+    secretTip:
+        "الشعرية تتحمر خفيف وتتحط آخر خمس دقائق، عشان تفضل ماسكة نفسها ومش تعجن في الشوربة.",
+    tags: <String>[RecipeTag.light, RecipeTag.economical],
+    ingredients: <Ingredient>[
+      Ingredient(name: "بطاطس", quantity: 2, unit: "حبة"),
+      Ingredient(name: "جزر", quantity: 2, unit: "حبة"),
+      Ingredient(name: "كوسة", quantity: 2, unit: "حبة"),
+      Ingredient(name: "بسلة", quantity: 1, unit: "كوباية"),
+      Ingredient(name: "شعرية", quantity: 0.5, unit: "كوباية"),
+      Ingredient(name: "بصل", quantity: 1, unit: "حبة"),
+      Ingredient(name: "سمنة", quantity: 1, unit: "معلقة كبيرة"),
+      Ingredient(name: "شوربة", quantity: 4, unit: "كوباية"),
+      Ingredient(name: "ملح", quantity: 1, unit: "معلقة صغيرة"),
+      Ingredient(name: "فلفل أسود", quantity: 0.5, unit: "معلقة صغيرة"),
+      Ingredient(name: "ليمون", quantity: 1, unit: "حبة"),
+    ],
+    steps: <String>[
+      "شوّح البصلة في السمنة، وبعدين ضيف الجزر والبطاطس وقلّب دقيقتين.",
+      "صب الشوربة وسيب الخضار يستوي على نار هادية.",
+      "ضيف الكوسة والبسلة في الآخر عشان ما يتهروش.",
+      "حمّر الشعرية خفيف وضيفها آخر خمس دقائق.",
+      "قدّمها سخنة مع عصرة ليمون.",
+    ],
+  ),
+  Recipe(
+    id: "alexandrian-liver",
+    title: "كبدة إسكندراني",
+    category: RecipeCategory.dinner,
+    minutes: 20,
+    calories: 430,
+    difficulty: "سهلة",
+    servings: 3,
+    colorValue: 0xFF8E24AA,
+    imageUrl:
+        "https://images.pexels.com/photos/20500494/pexels-photo-20500494.jpeg?auto=compress&cs=tinysrgb&w=800",
+    secretTip:
+        "الطاسة لازم تبقى مولعة والكبدة تنزل على دفعات، والخل والليمون بعد ما تطفي النار عشان الطعم يفضل صاحي.",
+    tags: <String>[RecipeTag.quick, RecipeTag.economical],
+    ingredients: <Ingredient>[
+      Ingredient(
+          name: "كبدة", quantity: 500, unit: "جرام", note: "شرائح رفيعة"),
+      Ingredient(name: "ثوم", quantity: 8, unit: "فص"),
+      Ingredient(name: "فلفل حامي", quantity: 2, unit: "حبة"),
+      Ingredient(name: "فلفل أخضر", quantity: 1, unit: "حبة"),
+      Ingredient(name: "ليمون", quantity: 1, unit: "حبة", note: "عصير"),
+      Ingredient(name: "خل", quantity: 0.25, unit: "كوباية"),
+      Ingredient(name: "كمون", quantity: 2, unit: "معلقة صغيرة"),
+      Ingredient(name: "كزبرة ناشفة", quantity: 1, unit: "معلقة كبيرة"),
+      Ingredient(name: "زيت", quantity: 3, unit: "معلقة كبيرة"),
+      Ingredient(name: "ملح", quantity: 1, unit: "معلقة صغيرة"),
+      Ingredient(name: "عيش بلدي", quantity: 3, unit: "رغيف"),
+    ],
+    steps: <String>[
+      "سخّن الطاسة جامد وحط الزيت والثوم والفلفل الحامي.",
+      "نزّل الكبدة على دفعات وقلّب بسرعة من غير ما تزحم الطاسة.",
+      "ضيف الفلفل الأخضر والكمون والكزبرة والملح.",
+      "اطفي النار وحط الخل وعصير الليمون وقلّب مرة واحدة.",
+      "قدّمها على طول في العيش البلدي مع طحينة ومخلل.",
+    ],
+  ),
+  Recipe(
+    id: "toasted-pasta",
+    title: "مكرونة محمرة بالصلصة",
+    category: RecipeCategory.dinner,
+    minutes: 30,
+    calories: 520,
+    difficulty: "سهلة",
+    servings: 4,
+    colorValue: 0xFFD84315,
+    imageUrl:
+        "https://images.pexels.com/photos/32586057/pexels-photo-32586057.jpeg?auto=compress&cs=tinysrgb&w=800",
+    secretTip:
+        "تحمير المكرونة للون دهبي في السمنة هو اللي بيديها طعم المحمرة، فما تستعجلش عليها وقلّبها على طول.",
+    tags: <String>[RecipeTag.economical, RecipeTag.quick],
+    ingredients: <Ingredient>[
+      Ingredient(name: "مكرونة", quantity: 500, unit: "جرام", note: "صغيرة"),
+      Ingredient(name: "طماطم", quantity: 1, unit: "كيلو", note: "للصلصة"),
+      Ingredient(name: "ثوم", quantity: 4, unit: "فص"),
+      Ingredient(name: "سمنة", quantity: 2, unit: "معلقة كبيرة"),
+      Ingredient(name: "شوربة", quantity: 3, unit: "كوباية"),
+      Ingredient(name: "ملح", quantity: 1, unit: "معلقة صغيرة"),
+      Ingredient(name: "فلفل أسود", quantity: 0.5, unit: "معلقة صغيرة"),
+      Ingredient(name: "شطة", quantity: 0.5, unit: "معلقة صغيرة"),
+    ],
+    steps: <String>[
+      "حمّر المكرونة في السمنة مع التقليب لحد ما تبقى دهبي.",
+      "ضيف الثوم وقلّب ثواني، وبعدين عصير الطماطم والبهارات.",
+      "ضيف الشوربة السخنة لحد ما تغطي المكرونة بشوية.",
+      "هدّي النار وغطي الحلة لحد ما تشرب وتستوي.",
+      "سيبها ترتاح خمس دقائق وقلّبها بشوكة قبل التقديم.",
+    ],
+  ),
+  Recipe(
+    id: "kunafa-nuts",
+    title: "كنافة بالمكسرات",
+    category: RecipeCategory.dessert,
+    minutes: 45,
+    calories: 610,
+    difficulty: "متوسطة",
+    servings: 8,
+    colorValue: 0xFFFF8F00,
+    imageUrl:
+        "https://images.pexels.com/photos/16557595/pexels-photo-16557595.jpeg?auto=compress&cs=tinysrgb&w=800",
+    secretTip:
+        "الكنافة تتفكك وهي ساقعة وتتشرب سمنة كويس، والشربات يبقى بارد وهي طالعة سخنة عشان تقرمش.",
+    tags: <String>[RecipeTag.ramadanDesserts, RecipeTag.gathering],
+    ingredients: <Ingredient>[
+      Ingredient(name: "كنافة", quantity: 500, unit: "جرام"),
+      Ingredient(name: "سمنة", quantity: 8, unit: "معلقة كبيرة", note: "سايحة"),
+      Ingredient(
+          name: "مكسرات", quantity: 1, unit: "كوباية", note: "مشكلة مجروشة"),
+      Ingredient(name: "سكر", quantity: 2, unit: "معلقة كبيرة", note: "للحشو"),
+      Ingredient(name: "شربات", quantity: 1.5, unit: "كوباية", note: "بارد"),
+    ],
+    steps: <String>[
+      "فكك الكنافة بإيدك وقلّبها مع السمنة السايحة لحد ما تتغلف كلها.",
+      "افرد نصها في صينية واضغط خفيف، وحط المكسرات والسكر.",
+      "غطي بباقي الكنافة واضغط على خفيف عشان ما تبقاش مكتومة.",
+      "اخبزها في فرن متوسط لحد ما تحمّر من تحت والوش.",
+      "اسقيها بالشربات البارد وهي سخنة وسيبها تهدى قبل التقطيع.",
+    ],
+  ),
+  Recipe(
+    id: "qamar-eldin-pudding",
+    title: "مهلبية قمر الدين",
+    category: RecipeCategory.dessert,
+    minutes: 30,
+    calories: 320,
+    difficulty: "سهلة",
+    servings: 6,
+    colorValue: 0xFFFB8C00,
+    secretTip:
+        "قمر الدين يتنقع ويتصفى كويس قبل النشا، عشان المهلبية تطلع ناعمة وطعم المشمش واضح مش تقيل.",
+    tags: <String>[RecipeTag.ramadanDesserts, RecipeTag.light],
+    ingredients: <Ingredient>[
+      Ingredient(name: "قمر الدين", quantity: 1, unit: "عبوة"),
+      Ingredient(name: "مية", quantity: 4, unit: "كوباية", note: "للنقع"),
+      Ingredient(name: "سكر", quantity: 0.5, unit: "كوباية"),
+      Ingredient(name: "نشا", quantity: 4, unit: "معلقة كبيرة"),
+      Ingredient(name: "مكسرات", quantity: 0.5, unit: "كوباية", note: "للوش"),
+      Ingredient(name: "جوز هند", quantity: 0.5, unit: "كوباية", note: "للوش"),
+    ],
+    steps: <String>[
+      "قطّع قمر الدين وانقعه في المية لحد ما يدوب، وبعدين صفّيه.",
+      "اغلي عصير قمر الدين مع السكر على نار هادية.",
+      "دوّب النشا في شوية مية ساقعة وضيفه مع التقليب لحد ما يتقل.",
+      "صبّه في أطباق وسيبه يبرد، وبعدين دخّله التلاجة.",
+      "زيّن الوش بالمكسرات وجوز الهند قبل التقديم.",
+    ],
+  ),
+  Recipe(
+    id: "balah-el-sham",
+    title: "بلح الشام",
+    category: RecipeCategory.dessert,
+    minutes: 50,
+    calories: 580,
+    difficulty: "متوسطة",
+    servings: 6,
+    colorValue: 0xFFA1887F,
+    secretTip:
+        "يتشكل في زيت بارد وبعدين النار تعلى بالتدريج، كده يستوي من جوه ويقرمش من بره من غير ما يفرقع.",
+    tags: <String>[RecipeTag.ramadanDesserts, RecipeTag.gathering],
+    ingredients: <Ingredient>[
+      Ingredient(name: "دقيق", quantity: 0.5, unit: "كيلو"),
+      Ingredient(name: "مية", quantity: 2, unit: "كوباية"),
+      Ingredient(name: "سمنة", quantity: 4, unit: "معلقة كبيرة"),
+      Ingredient(name: "بيض", quantity: 4, unit: "حبة"),
+      Ingredient(name: "نشا", quantity: 2, unit: "معلقة كبيرة"),
+      Ingredient(name: "فانيليا", quantity: 1, unit: "رشة"),
+      Ingredient(name: "زيت", quantity: 8, unit: "معلقة كبيرة", note: "للقلي"),
+      Ingredient(
+          name: "شربات", quantity: 2, unit: "كوباية", note: "تقيل وبارد"),
+    ],
+    steps: <String>[
+      "اغلي المية والسمنة، وبعدين ضيف الدقيق والنشا وقلّب لحد ما العجينة تلم وتسيب الحلة.",
+      "سيب العجينة تهدى، وبعدين ضيف البيض واحدة واحدة مع الفانيليا واعجن كويس.",
+      "حط العجينة في كيس حلواني وشكّل صوابع في زيت بارد.",
+      "شغّل النار متوسطة وسيبه يستوي ويحمّر على مهله مع التقليب.",
+      "طلّعه على الشربات التقيل البارد وسيبه يشرب قبل التقديم.",
     ],
   ),
 ];

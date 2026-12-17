@@ -19,11 +19,13 @@ class RecipesScreen extends StatefulWidget {
 class _RecipesScreenState extends State<RecipesScreen> {
   String _query = "";
   String? _category;
+  String? _tag;
 
   List<Recipe> get _filtered {
     return kRecipes.where((Recipe recipe) {
       final bool categoryOk = _category == null || recipe.category == _category;
-      return categoryOk && recipe.matchesQuery(_query);
+      final bool tagOk = _tag == null || recipe.tags.contains(_tag);
+      return categoryOk && tagOk && recipe.matchesQuery(_query);
     }).toList();
   }
 
@@ -57,6 +59,17 @@ class _RecipesScreenState extends State<RecipesScreen> {
             ],
           ),
         ),
+        SizedBox(
+          height: 48,
+          child: ListView(
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            children: <Widget>[
+              _tagChip(null, "كل اللمحات"),
+              for (final String tag in RecipeTag.all) _tagChip(tag, tag),
+            ],
+          ),
+        ),
         Expanded(
           child: recipes.isEmpty
               ? const Center(child: Text("مفيش وصفات مطابقة، جرّب كلمة تانية"))
@@ -66,7 +79,7 @@ class _RecipesScreenState extends State<RecipesScreen> {
                     crossAxisCount: 2,
                     crossAxisSpacing: 12,
                     mainAxisSpacing: 12,
-                    childAspectRatio: 0.82,
+                    childAspectRatio: 0.64,
                   ),
                   itemCount: recipes.length,
                   itemBuilder: (BuildContext context, int index) {
@@ -92,6 +105,18 @@ class _RecipesScreenState extends State<RecipesScreen> {
                 ),
         ),
       ],
+    );
+  }
+
+  Widget _tagChip(String? value, String label) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
+      child: ChoiceChip(
+        avatar: value == null ? null : const Icon(Icons.local_offer, size: 16),
+        label: Text(label),
+        selected: _tag == value,
+        onSelected: (_) => setState(() => _tag = value),
+      ),
     );
   }
 

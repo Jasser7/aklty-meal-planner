@@ -2,7 +2,7 @@ import "package:flutter/material.dart";
 
 import "../models/recipe.dart";
 import "../state/app_state.dart";
-import "../theme/app_theme.dart";
+import "../widgets/recipe_image.dart";
 
 /// تفاصيل وصفة: مكونات وخطوات، مع إضافة للمفضلة أو لخطة الأسبوع.
 class RecipeDetailScreen extends StatelessWidget {
@@ -35,26 +35,19 @@ class RecipeDetailScreen extends StatelessWidget {
           body: ListView(
             padding: const EdgeInsets.all(16),
             children: <Widget>[
-              Container(
-                height: 140,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(20),
-                  gradient: LinearGradient(
-                    colors: <Color>[
-                      Color(recipe.colorValue),
-                      Color(recipe.colorValue).withValues(alpha: 0.6),
-                    ],
-                    begin: Alignment.topRight,
-                    end: Alignment.bottomLeft,
-                  ),
-                ),
-                child: Center(
-                  child: Icon(
-                    recipeIcon(recipe),
-                    size: 72,
-                    color: Colors.white.withValues(alpha: 0.92),
-                  ),
-                ),
+              LayoutBuilder(
+                builder: (BuildContext context, BoxConstraints constraints) {
+                  final double imageHeight =
+                      (constraints.maxWidth * 9 / 16).clamp(180.0, 280.0);
+                  return ClipRRect(
+                    borderRadius: BorderRadius.circular(20),
+                    child: RecipeImage(
+                      recipe: recipe,
+                      height: imageHeight,
+                      iconSize: 72,
+                    ),
+                  );
+                },
               ),
               const SizedBox(height: 16),
               Wrap(
@@ -81,8 +74,50 @@ class RecipeDetailScreen extends StatelessWidget {
                     avatar: const Icon(Icons.people, size: 18),
                     label: Text("تكفي ${recipe.servings}"),
                   ),
+                  for (final String tag in recipe.tags)
+                    Chip(
+                      avatar: const Icon(Icons.local_offer, size: 18),
+                      label: Text(tag),
+                    ),
                 ],
               ),
+              if (recipe.secretTip.trim().isNotEmpty) ...<Widget>[
+                const SizedBox(height: 16),
+                Container(
+                  padding: const EdgeInsets.all(16),
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).colorScheme.secondaryContainer,
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Icon(
+                        Icons.tips_and_updates,
+                        color:
+                            Theme.of(context).colorScheme.onSecondaryContainer,
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: <Widget>[
+                            Text(
+                              "سر الطعم",
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .titleMedium
+                                  ?.copyWith(fontWeight: FontWeight.bold),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(recipe.secretTip),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
               const SizedBox(height: 20),
               Text(
                 "المكونات",

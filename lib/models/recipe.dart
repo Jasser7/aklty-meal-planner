@@ -100,6 +100,25 @@ class RecipeCategory {
   static const List<String> all = <String>[breakfast, lunch, dinner, dessert];
 }
 
+/// لمحات محلية تساعد في اختيار الوصفة حسب المناسبة أو طبيعتها.
+class RecipeTag {
+  static const String fridayMeal = "وجبة الجمعة";
+  static const String gathering = "عزومة";
+  static const String ramadanDesserts = "حلويات رمضان";
+  static const String economical = "اقتصادي";
+  static const String quick = "سريع";
+  static const String light = "خفيف";
+
+  static const List<String> all = <String>[
+    fridayMeal,
+    gathering,
+    ramadanDesserts,
+    economical,
+    quick,
+    light,
+  ];
+}
+
 /// وصفة واحدة بكل بياناتها.
 class Recipe {
   const Recipe({
@@ -113,6 +132,9 @@ class Recipe {
     required this.ingredients,
     required this.steps,
     required this.colorValue,
+    this.imageUrl,
+    this.secretTip = "",
+    this.tags = const <String>[],
   });
 
   final String id;
@@ -132,8 +154,21 @@ class Recipe {
   final List<Ingredient> ingredients;
   final List<String> steps;
 
-  /// لون ترويسة البطاقة (ARGB) حتى لا نعتمد على صور خارجية.
+  /// لون ترويسة البطاقة (ARGB)، وبيظهر كبديل لو الصورة مش متاحة.
   final int colorValue;
+
+  /// رابط صورة الوصفة من Pexels بعرض 800، أو null لو مفيش صورة مطابقة.
+  /// الصور بتتحمّل من الإنترنت، والواجهة بترجع للترويسة الملونة عند الفشل.
+  final String? imageUrl;
+
+  /// نسخة أصغر من الصورة لبطاقات الوصفات لتقليل استهلاك البيانات.
+  String? get thumbnailImageUrl => imageUrl?.replaceFirst("w=800", "w=400");
+
+  /// جملة واحدة بصوت اللي بيطبخها: سر الطعم اللي بيفرق فعلًا.
+  final String secretTip;
+
+  /// لمحات محلية زي «وجبة الجمعة» و«اقتصادي» و«سريع».
+  final List<String> tags;
 
   /// البحث في اسم الوصفة وتصنيفها وأسماء مكوناتها وملحوظاتها،
   /// بعد تظبيط العربي في الطرفين عشان «شوربه» تلاقي «شوربة» و«ارز» تلاقي «أرز».
@@ -153,6 +188,9 @@ class Recipe {
 
     addWords(title);
     addWords(category);
+    for (final String tag in tags) {
+      addWords(tag);
+    }
     for (final Ingredient ingredient in ingredients) {
       addWords(ingredient.name);
       if (ingredient.note != null) {

@@ -1,51 +1,82 @@
 import "package:flutter/material.dart";
+import "package:google_fonts/google_fonts.dart";
 
 import "../models/recipe.dart";
 
-/// ألوان دافية مناسبة لتطبيق أكل.
+/// ألوان دافية مناسبة لتطبيق أكل، وخط Cairo في التطبيق كله.
+/// الخط بيتحمّل وقت التشغيل وبيتخزن بعد أول مرة؛ لو النت مش متاح
+/// النص بيظهر بالخط الافتراضي عادي من غير ما التطبيق يقع.
 class AppTheme {
   static const Color seed = Color(0xFFC75B26);
 
-  static ThemeData light() {
+  static TextTheme _cairoTextTheme(TextTheme base) {
+    final TextTheme cairo = GoogleFonts.cairoTextTheme(base);
+    return cairo.copyWith(
+      displayLarge: cairo.displayLarge?.copyWith(fontWeight: FontWeight.bold),
+      displayMedium: cairo.displayMedium?.copyWith(fontWeight: FontWeight.bold),
+      displaySmall: cairo.displaySmall?.copyWith(fontWeight: FontWeight.bold),
+      headlineLarge: cairo.headlineLarge?.copyWith(fontWeight: FontWeight.bold),
+      headlineMedium:
+          cairo.headlineMedium?.copyWith(fontWeight: FontWeight.bold),
+      headlineSmall: cairo.headlineSmall?.copyWith(fontWeight: FontWeight.w600),
+      titleLarge: cairo.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+      titleMedium: cairo.titleMedium?.copyWith(fontWeight: FontWeight.w600),
+      titleSmall: cairo.titleSmall?.copyWith(fontWeight: FontWeight.w600),
+      bodyLarge: cairo.bodyLarge?.copyWith(fontWeight: FontWeight.normal),
+      bodyMedium: cairo.bodyMedium?.copyWith(fontWeight: FontWeight.normal),
+      bodySmall: cairo.bodySmall?.copyWith(fontWeight: FontWeight.normal),
+      labelLarge: cairo.labelLarge?.copyWith(fontWeight: FontWeight.w600),
+      labelMedium: cairo.labelMedium?.copyWith(fontWeight: FontWeight.w500),
+      labelSmall: cairo.labelSmall?.copyWith(fontWeight: FontWeight.w500),
+    );
+  }
+
+  static ThemeData _theme(Brightness brightness) {
     final ColorScheme scheme = ColorScheme.fromSeed(
       seedColor: seed,
-      brightness: Brightness.light,
+      brightness: brightness,
     );
-    return ThemeData(
+    final ThemeData base = ThemeData(
       useMaterial3: true,
       colorScheme: scheme,
-      scaffoldBackgroundColor: const Color(0xFFFFF8F0),
+      scaffoldBackgroundColor:
+          brightness == Brightness.light ? const Color(0xFFFFF8F0) : null,
+    );
+    final TextTheme textTheme = _cairoTextTheme(base.textTheme);
+    return base.copyWith(
+      textTheme: textTheme,
+      primaryTextTheme: _cairoTextTheme(base.primaryTextTheme),
       appBarTheme: AppBarTheme(
-        backgroundColor: scheme.primary,
-        foregroundColor: scheme.onPrimary,
+        backgroundColor:
+            brightness == Brightness.light ? scheme.primary : scheme.surface,
+        foregroundColor: brightness == Brightness.light
+            ? scheme.onPrimary
+            : scheme.onSurface,
         centerTitle: true,
+        titleTextStyle: textTheme.titleLarge?.copyWith(
+          color: brightness == Brightness.light
+              ? scheme.onPrimary
+              : scheme.onSurface,
+        ),
       ),
       cardTheme: CardThemeData(
         elevation: 2,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      ),
+      chipTheme: base.chipTheme.copyWith(
+        labelStyle: textTheme.labelLarge,
+      ),
+      inputDecorationTheme: base.inputDecorationTheme.copyWith(
+        hintStyle: textTheme.bodyLarge?.copyWith(
+          color: scheme.onSurfaceVariant,
+        ),
       ),
     );
   }
 
-  static ThemeData dark() {
-    final ColorScheme scheme = ColorScheme.fromSeed(
-      seedColor: seed,
-      brightness: Brightness.dark,
-    );
-    return ThemeData(
-      useMaterial3: true,
-      colorScheme: scheme,
-      appBarTheme: AppBarTheme(
-        backgroundColor: scheme.surface,
-        foregroundColor: scheme.onSurface,
-        centerTitle: true,
-      ),
-      cardTheme: CardThemeData(
-        elevation: 2,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      ),
-    );
-  }
+  static ThemeData light() => _theme(Brightness.light);
+
+  static ThemeData dark() => _theme(Brightness.dark);
 }
 
 /// أيقونة مناسبة لكل تصنيف وصفات.
@@ -98,6 +129,36 @@ IconData recipeIcon(Recipe recipe) {
       return Icons.rice_bowl;
     case "basbousa":
       return Icons.cake;
+    case "taamia":
+      return Icons.lunch_dining;
+    case "eggs-basturma":
+      return Icons.egg_alt;
+    case "cottage-cheese-salad":
+      return Icons.eco;
+    case "vegetable-omelette":
+      return Icons.breakfast_dining;
+    case "bamia-meat":
+      return Icons.soup_kitchen;
+    case "fatta-meat":
+      return Icons.rice_bowl;
+    case "yogurt-grilled-chicken":
+      return Icons.dinner_dining;
+    case "moussaka":
+      return Icons.dinner_dining;
+    case "singari-fish":
+      return Icons.set_meal;
+    case "vegetable-soup":
+      return Icons.soup_kitchen;
+    case "alexandrian-liver":
+      return Icons.lunch_dining;
+    case "toasted-pasta":
+      return Icons.ramen_dining;
+    case "kunafa-nuts":
+      return Icons.bakery_dining;
+    case "qamar-eldin-pudding":
+      return Icons.cake;
+    case "balah-el-sham":
+      return Icons.bakery_dining;
     default:
       return categoryIcon(recipe.category);
   }
