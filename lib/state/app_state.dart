@@ -53,6 +53,14 @@ const List<String> kWeekDays = <String>[
   "الجمعة",
 ];
 
+/// مؤشر النهاردة في [kWeekDays] اللي بيبدأ بالسبت:
+/// السبت 0، الأحد 1، ... الجمعة 6.
+/// [DateTime.weekday] بيبدأ بالاثنين (1) لحد الأحد (7).
+int todayPlanIndex([DateTime? now]) {
+  final int weekday = (now ?? DateTime.now()).weekday;
+  return (weekday + 1) % 7;
+}
+
 /// حالة التطبيق كلها، وبتتحفظ محليًا بـ shared_preferences.
 class AppState extends ChangeNotifier {
   AppState() {
@@ -142,6 +150,71 @@ class AppState extends ChangeNotifier {
     } else {
       _plan[key] = recipeId;
     }
+    notifyListeners();
+    _save();
+  }
+
+  /// بيملا خانات الأسبوع الفاضية بس، من غير ما يغيّر أي اختيار موجود.
+  ///
+  /// لكل خانة بيختار من وصفات تصنيفها (فطار/غدا/عشا) الأقل استخدامًا
+  /// في الخطة كلها لحد دلوقتي، فالتكرارات بتتوزع على قد ما تقدر،
+  /// وبيتجنب نفس الوصفة مرتين في نفس اليوم لو فيه بديل.
+  /// كسر التعادل حتمي وبيتلف على حسب اليوم عشان الأيام تختلف.
+  void fillWeek() {
+    final Map<String, int> usage = <String, int>{};
+    for (final String id in _plan.values) {
+      usage[id] = (usage[id] ?? 0) + 1;
+    }
+
+    bool changed = false;
+    for (int dayIndex = 0; dayIndex < kWeekDays.length; dayIndex++) {
+      for (final String slot in MealSlot.all) {
+        final String key = slotKey(dayIndex, slot);
+        if (_plan.containsKey(key)) continue;
+
+        final String category = MealSlot.categoryFor(slot);
+        List<Recipe> candidates = kRecipes
+            .where((Recipe recipe) => recipe.category == category)
+            .toList();
+        if (candidates.isEmpty) candidates = List<Recipe>.of(kRecipes);
+        if (candidates.isEmpty) continue;
+
+        // تجنّب نفس الوصفة مرتين في نفس اليوم لو فيه بديل.
+        final Set<String> usedToday = <String>{
+          for (final String otherSlot in MealSlot.all)
+            if (_plan[slotKey(dayIndex, otherSlot)] != null)
+              _plan[slotKey(dayIndex, otherSlot)]!,
+        };
+        final List<Recipe> notUsedToday = candidates
+            .where((Recipe recipe) => !usedToday.contains(recipe.id))
+            .toList();
+        if (notUsedToday.isNotEmpty) candidates = notUsedToday;
+
+        // الأقل استخدامًا يكسب؛ والتعادل بيتحسم بترتيب ملفوف على
+        // حسب اليوم، فكل يوم بيبدأ من وصفة مختلفة.
+        Recipe? best;
+        int bestUsage = 0;
+        int bestRank = 0;
+        for (int i = 0; i < candidates.length; i++) {
+          final Recipe recipe = candidates[i];
+          final int used = usage[recipe.id] ?? 0;
+          final int rank = (i - dayIndex) % candidates.length;
+          if (best == null ||
+              used < bestUsage ||
+              (used == bestUsage && rank < bestRank)) {
+            best = recipe;
+            bestUsage = used;
+            bestRank = rank;
+          }
+        }
+
+        _plan[key] = best!.id;
+        usage[best.id] = bestUsage + 1;
+        changed = true;
+      }
+    }
+
+    if (!changed) return;
     notifyListeners();
     _save();
   }

@@ -13,18 +13,23 @@ class ShoppingScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final List<ShoppingItem> items = state.shoppingList;
     if (items.isEmpty) {
-      return const Center(
+      return Center(
         child: Padding(
-          padding: EdgeInsets.all(24),
+          padding: const EdgeInsets.all(24),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
-              Icon(Icons.shopping_basket_outlined, size: 64),
-              SizedBox(height: 16),
-              Text(
+              const Icon(Icons.shopping_basket_outlined, size: 64),
+              const SizedBox(height: 16),
+              const Text(
                 "لسه مفيش قائمة مشتريات.\n"
                 "خطط وجبات الأسبوع الأول، والمكونات هتتجمع هنا لوحدها.",
                 textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 16),
+              FilledButton(
+                onPressed: state.fillWeek,
+                child: const Text("املا الأسبوع"),
               ),
             ],
           ),
@@ -33,7 +38,7 @@ class ShoppingScreen extends StatelessWidget {
     }
 
     final int doneCount = items
-        .where((ShoppingItem item) => state.isShoppingChecked(item.name))
+        .where((ShoppingItem item) => state.isShoppingChecked(item.key))
         .length;
 
     return Column(
@@ -66,12 +71,12 @@ class ShoppingScreen extends StatelessWidget {
             itemCount: items.length,
             itemBuilder: (BuildContext context, int index) {
               final ShoppingItem item = items[index];
-              final bool checked = state.isShoppingChecked(item.name);
+              final bool checked = state.isShoppingChecked(item.key);
               return CheckboxListTile(
                 value: checked,
-                onChanged: (_) => state.toggleShoppingChecked(item.name),
+                onChanged: (_) => state.toggleShoppingChecked(item.key),
                 title: Text(
-                  item.name,
+                  item.label,
                   style: TextStyle(
                     decoration: checked ? TextDecoration.lineThrough : null,
                   ),

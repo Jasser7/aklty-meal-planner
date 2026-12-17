@@ -3,6 +3,7 @@ import "package:flutter/material.dart";
 import "../data/recipes_data.dart";
 import "../models/recipe.dart";
 import "../state/app_state.dart";
+import "../theme/app_theme.dart";
 import "recipe_detail_screen.dart";
 
 /// خطة الأسبوع: 7 أيام × فطار/غدا/عشا.
@@ -13,6 +14,8 @@ class PlanScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final int todayIndex = todayPlanIndex();
+    final ColorScheme colorScheme = Theme.of(context).colorScheme;
     return Column(
       children: <Widget>[
         Padding(
@@ -38,24 +41,65 @@ class PlanScreen extends StatelessWidget {
             ],
           ),
         ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
+          child: Row(
+            children: <Widget>[
+              FilledButton.tonalIcon(
+                onPressed:
+                    state.plannedMealsCount >= 21 ? null : state.fillWeek,
+                icon: const Icon(Icons.auto_awesome),
+                label: const Text("املا الأسبوع"),
+              ),
+            ],
+          ),
+        ),
         Expanded(
           child: ListView.builder(
             padding: const EdgeInsets.all(16),
             itemCount: kWeekDays.length,
             itemBuilder: (BuildContext context, int dayIndex) {
+              final bool isToday = dayIndex == todayIndex;
               return Card(
                 margin: const EdgeInsets.only(bottom: 12),
+                shape: isToday
+                    ? RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(16),
+                        side: BorderSide(
+                          color: colorScheme.primary,
+                          width: 2,
+                        ),
+                      )
+                    : null,
                 child: Padding(
                   padding: const EdgeInsets.all(12),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
-                      Text(
-                        kWeekDays[dayIndex],
-                        style: Theme.of(context)
-                            .textTheme
-                            .titleMedium
-                            ?.copyWith(fontWeight: FontWeight.bold),
+                      Row(
+                        children: <Widget>[
+                          Text(
+                            kWeekDays[dayIndex],
+                            style: Theme.of(context)
+                                .textTheme
+                                .titleMedium
+                                ?.copyWith(fontWeight: FontWeight.bold),
+                          ),
+                          if (isToday) ...<Widget>[
+                            const SizedBox(width: 8),
+                            Chip(
+                              label: const Text("النهاردة"),
+                              visualDensity: VisualDensity.compact,
+                              side: BorderSide.none,
+                              backgroundColor: colorScheme.primary,
+                              labelStyle: TextStyle(
+                                color: colorScheme.onPrimary,
+                                fontSize: 12,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ],
+                        ],
                       ),
                       const SizedBox(height: 8),
                       for (final String slot in MealSlot.all)
@@ -75,13 +119,7 @@ class PlanScreen extends StatelessWidget {
     final Recipe? recipe = state.plannedRecipe(dayIndex, slot);
     return ListTile(
       dense: true,
-      leading: Icon(
-        slot == MealSlot.breakfast
-            ? Icons.free_breakfast
-            : slot == MealSlot.lunch
-                ? Icons.lunch_dining
-                : Icons.dinner_dining,
-      ),
+      leading: Icon(categoryIcon(MealSlot.categoryFor(slot))),
       title: Text(MealSlot.label(slot)),
       subtitle: Text(recipe?.title ?? "لسه فاضية — دوس عشان تختار"),
       trailing: recipe == null

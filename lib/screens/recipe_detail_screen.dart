@@ -50,7 +50,7 @@ class RecipeDetailScreen extends StatelessWidget {
                 ),
                 child: Center(
                   child: Icon(
-                    categoryIcon(recipe.category),
+                    recipeIcon(recipe),
                     size: 72,
                     color: Colors.white.withValues(alpha: 0.92),
                   ),
@@ -92,11 +92,15 @@ class RecipeDetailScreen extends StatelessWidget {
                     ?.copyWith(fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 8),
-              for (final String ingredient in recipe.ingredients)
+              for (final Ingredient ingredient in recipe.ingredients)
                 ListTile(
                   dense: true,
-                  leading: const Icon(Icons.check_circle_outline),
-                  title: Text(ingredient),
+                  leading: Icon(
+                    Icons.circle,
+                    size: 8,
+                    color: Theme.of(context).colorScheme.primary,
+                  ),
+                  title: Text(ingredient.label),
                 ),
               const SizedBox(height: 16),
               Text(

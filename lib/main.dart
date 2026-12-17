@@ -91,7 +91,10 @@ class _HomeShellState extends State<HomeShell> {
           RecipesScreen(state: state),
           PlanScreen(state: state),
           ShoppingScreen(state: state),
-          FavoritesScreen(state: state),
+          FavoritesScreen(
+            state: state,
+            onBrowseRecipes: () => setState(() => _index = 0),
+          ),
         ];
         return Scaffold(
           appBar: AppBar(

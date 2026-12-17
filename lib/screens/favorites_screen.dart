@@ -7,26 +7,39 @@ import "recipe_detail_screen.dart";
 
 /// الوصفات المفضلة.
 class FavoritesScreen extends StatelessWidget {
-  const FavoritesScreen({super.key, required this.state});
+  const FavoritesScreen({
+    super.key,
+    required this.state,
+    required this.onBrowseRecipes,
+  });
 
   final AppState state;
+
+  /// بيتنادى لما المستخدم يدوس «تصفح الوصفات» في الحالة الفاضية،
+  /// عشان الهيكل الرئيسي يبدّل لتبويب الوصفات.
+  final VoidCallback onBrowseRecipes;
 
   @override
   Widget build(BuildContext context) {
     final List<Recipe> favorites = state.favoriteRecipes;
     if (favorites.isEmpty) {
-      return const Center(
+      return Center(
         child: Padding(
-          padding: EdgeInsets.all(24),
+          padding: const EdgeInsets.all(24),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
-              Icon(Icons.favorite_border, size: 64),
-              SizedBox(height: 16),
-              Text(
+              const Icon(Icons.favorite_border, size: 64),
+              const SizedBox(height: 16),
+              const Text(
                 "لسه مفيش وصفات مفضلة.\n"
                 "دوس على القلب في أي وصفة عشان تلاقيها هنا.",
                 textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 16),
+              FilledButton(
+                onPressed: onBrowseRecipes,
+                child: const Text("تصفح الوصفات"),
               ),
             ],
           ),

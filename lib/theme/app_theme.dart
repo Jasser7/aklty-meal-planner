@@ -1,5 +1,7 @@
 import "package:flutter/material.dart";
 
+import "../models/recipe.dart";
+
 /// ألوان دافية مناسبة لتطبيق أكل.
 class AppTheme {
   static const Color seed = Color(0xFFC75B26);
@@ -50,14 +52,53 @@ class AppTheme {
 IconData categoryIcon(String category) {
   switch (category) {
     case "فطار":
-      return Icons.free_breakfast;
+      return Icons.egg_alt;
     case "غدا":
-      return Icons.lunch_dining;
+      return Icons.rice_bowl;
     case "عشا":
       return Icons.dinner_dining;
     case "حلويات":
       return Icons.cake;
     default:
       return Icons.restaurant;
+  }
+}
+
+/// أيقونة مناسبة لكل وصفة بعينها، وبنرجع لأيقونة التصنيف لو الوصفة
+/// مش معروفة (مثلًا وصفة جديدة لسه ما اتضافتش هنا).
+IconData recipeIcon(Recipe recipe) {
+  switch (recipe.id) {
+    case "ful-medames":
+      return Icons.soup_kitchen;
+    case "shakshuka":
+      return Icons.egg_alt;
+    case "oatmeal-dates":
+      return Icons.breakfast_dining;
+    case "koshari":
+      return Icons.rice_bowl;
+    case "molokhia-chicken":
+      return Icons.soup_kitchen;
+    case "mahshi":
+      return Icons.dinner_dining;
+    case "grilled-fish":
+      return Icons.set_meal;
+    case "pasta-bechamel":
+      return Icons.ramen_dining;
+    case "lentil-soup":
+      return Icons.soup_kitchen;
+    case "feteer":
+      return Icons.bakery_dining;
+    case "tuna-salad":
+      return Icons.eco;
+    case "hawawshi":
+      return Icons.bakery_dining;
+    case "umm-ali":
+      return Icons.bakery_dining;
+    case "rice-pudding":
+      return Icons.rice_bowl;
+    case "basbousa":
+      return Icons.cake;
+    default:
+      return categoryIcon(recipe.category);
   }
 }

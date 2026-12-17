@@ -44,7 +44,7 @@ class RecipeCard extends StatelessWidget {
                 children: <Widget>[
                   Center(
                     child: Icon(
-                      categoryIcon(recipe.category),
+                      recipeIcon(recipe),
                       size: 48,
                       color: Colors.white.withValues(alpha: 0.92),
                     ),
