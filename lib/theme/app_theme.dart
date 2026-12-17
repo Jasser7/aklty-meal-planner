@@ -25,9 +25,12 @@ class AppTheme {
       bodyLarge: cairo.bodyLarge?.copyWith(fontWeight: FontWeight.normal),
       bodyMedium: cairo.bodyMedium?.copyWith(fontWeight: FontWeight.normal),
       bodySmall: cairo.bodySmall?.copyWith(fontWeight: FontWeight.normal),
-      labelLarge: cairo.labelLarge?.copyWith(fontWeight: FontWeight.w600),
-      labelMedium: cairo.labelMedium?.copyWith(fontWeight: FontWeight.w500),
-      labelSmall: cairo.labelSmall?.copyWith(fontWeight: FontWeight.w500),
+      labelLarge:
+          cairo.labelLarge?.copyWith(fontWeight: FontWeight.w600, height: 1.65),
+      labelMedium: cairo.labelMedium
+          ?.copyWith(fontWeight: FontWeight.w500, height: 1.65),
+      labelSmall:
+          cairo.labelSmall?.copyWith(fontWeight: FontWeight.w500, height: 1.65),
     );
   }
 
@@ -39,6 +42,7 @@ class AppTheme {
     final ThemeData base = ThemeData(
       useMaterial3: true,
       colorScheme: scheme,
+      visualDensity: VisualDensity.standard,
       scaffoldBackgroundColor:
           brightness == Brightness.light ? const Color(0xFFFFF8F0) : null,
     );
@@ -63,8 +67,13 @@ class AppTheme {
         elevation: 2,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       ),
+      // خط Cairo أطول من الخط الافتراضي، فالشيبس محتاجة ارتفاع سطر
+      // وحشو رأسي كفاية عشان الحروف العربية ما تتقصش من فوق أو تحت.
       chipTheme: base.chipTheme.copyWith(
         labelStyle: textTheme.labelLarge,
+        secondaryLabelStyle: textTheme.labelLarge,
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+        labelPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       ),
       inputDecorationTheme: base.inputDecorationTheme.copyWith(
         hintStyle: textTheme.bodyLarge?.copyWith(

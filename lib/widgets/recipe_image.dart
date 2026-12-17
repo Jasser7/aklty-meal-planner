@@ -3,8 +3,10 @@ import "package:flutter/material.dart";
 import "../models/recipe.dart";
 import "../theme/app_theme.dart";
 
-/// صورة الوصفة من الإنترنت، مع الترويسة الملونة والأيقونة كبديل
-/// أثناء التحميل أو عند غياب الاتصال أو فشل تحميل الصورة.
+/// صورة الوصفة المحلية المدمجة في التطبيق (أوفلاين)، مع سلسلة بدائل:
+/// الأصل المحلي أولًا، وبعده رابط Pexels، وبعده الترويسة الملونة
+/// والأيقونة. كده لو ملفات الصور مش موجودة في نسخة منشورة،
+/// التطبيق بيكمل عادي ومش بيقع.
 class RecipeImage extends StatelessWidget {
   const RecipeImage({
     super.key,
@@ -18,32 +20,60 @@ class RecipeImage extends StatelessWidget {
   final double height;
   final double iconSize;
 
-  /// البطاقات بتستخدم نسخة أصغر، وشاشة التفاصيل بتستخدم الصورة الأكبر.
+  /// البطاقات بتستخدم نسخة أصغر من رابط البديل، والتفاصيل النسخة الأكبر.
+  /// الصورة المحلية واحدة مضغوطة للاتنين.
   final bool useThumbnail;
 
   @override
   Widget build(BuildContext context) {
     final String? imageUrl =
         useThumbnail ? recipe.thumbnailImageUrl : recipe.imageUrl;
+    final String? assetPath = recipe.imageAssetPath;
     final Widget placeholder = _placeholder();
+
+    final Widget networkOrPlaceholder = imageUrl == null
+        ? placeholder
+        : Image.network(
+            imageUrl,
+            height: height,
+            width: double.infinity,
+            fit: BoxFit.cover,
+            semanticLabel: "صورة ${recipe.title}",
+            loadingBuilder: (
+              BuildContext context,
+              Widget child,
+              ImageChunkEvent? loadingProgress,
+            ) {
+              if (loadingProgress == null) return child;
+              return placeholder;
+            },
+            errorBuilder: (
+              BuildContext context,
+              Object error,
+              StackTrace? stackTrace,
+            ) {
+              return placeholder;
+            },
+          );
 
     return SizedBox(
       height: height,
       width: double.infinity,
-      child: imageUrl == null
-          ? placeholder
-          : Image.network(
-              imageUrl,
+      child: assetPath == null
+          ? networkOrPlaceholder
+          : Image.asset(
+              assetPath,
               height: height,
               width: double.infinity,
               fit: BoxFit.cover,
               semanticLabel: "صورة ${recipe.title}",
-              loadingBuilder: (
+              frameBuilder: (
                 BuildContext context,
                 Widget child,
-                ImageChunkEvent? loadingProgress,
+                int? frame,
+                bool wasSynchronouslyLoaded,
               ) {
-                if (loadingProgress == null) return child;
+                if (wasSynchronouslyLoaded || frame != null) return child;
                 return placeholder;
               },
               errorBuilder: (
@@ -51,7 +81,7 @@ class RecipeImage extends StatelessWidget {
                 Object error,
                 StackTrace? stackTrace,
               ) {
-                return placeholder;
+                return networkOrPlaceholder;
               },
             ),
     );

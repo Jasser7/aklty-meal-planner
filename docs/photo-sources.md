@@ -1,9 +1,13 @@
-# Aklty — Photo Sources (free licensed, hotlinked CDN)
+# Aklty — Photo Sources (free licensed, bundled as assets)
 
 Researched 2026-12-18. All photos are from **Pexels**. The Pexels license allows
 free use, including commercial use, with no attribution required
-(https://www.pexels.com/license/). The app hotlinks the CDN URL directly;
-no image files are bundled in the repo.
+(https://www.pexels.com/license/). The 27 matched photos are downloaded,
+resized (max width 800) and JPEG-compressed (~43–50 KiB each, ~1.25 MiB
+total) into `assets/images/recipes/<recipe-id>.jpg`, so the app works
+offline with no per-card network requests. The CDN URLs below remain in
+the recipe data as a fallback if an asset file is missing from a
+published build, with the colored placeholder/icon as the final fallback.
 
 URL format used below (width ~800):
 `https://images.pexels.com/photos/<id>/pexels-photo-<id>.jpeg?auto=compress&cs=tinysrgb&w=800`
@@ -67,11 +71,11 @@ Result: **12/15 matched** — 7 strong, 5 close, 3 no-match
 
 ## Notes for integration
 
-- Hotlinking depends on Pexels CDN availability and the user's connection;
-  the app should keep the current colored placeholder/icon as the
-  loading/error fallback (e.g. `Image.network` with `errorBuilder`).
-- Width parameter `w=800` keeps each photo roughly 100–250 KB; use `w=400`
-  for list thumbnails if bandwidth matters.
+- Bundled assets are primary (offline, no network requests); the CDN
+  URL is only a fallback if an asset is missing from a published build,
+  and the colored placeholder/icon is the final fallback.
+- Bundled files are resized to max width 800 and compressed to roughly
+  43–50 KiB each (~1.25 MiB total for 27 photos).
 - No attribution is legally required, but keeping this file in the repo
   preserves provenance.
 

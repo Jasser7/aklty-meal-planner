@@ -1,0 +1,4 @@
+Recipe photos (Pexels, free license) live in this directory as
+<recipe-id>.jpg. This file keeps the directory present even if the
+JPEG binaries are omitted by a text-only publish path; the app falls
+back to the Pexels URL and then to a colored placeholder.

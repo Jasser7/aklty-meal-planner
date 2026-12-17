@@ -3,7 +3,7 @@ import "package:flutter/material.dart";
 import "../models/recipe.dart";
 import "recipe_image.dart";
 
-/// بطاقة وصفة بصورة من الإنترنت، وترويسة ملونة كبديل عند غيابها.
+/// بطاقة وصفة بصورة محلية من أصول التطبيق، مع بدائل عند غيابها.
 class RecipeCard extends StatelessWidget {
   const RecipeCard({
     super.key,
@@ -11,16 +11,19 @@ class RecipeCard extends StatelessWidget {
     required this.isFavorite,
     required this.onTap,
     required this.onFavoriteTap,
+    this.imageHeight = 76,
   });
 
   final Recipe recipe;
   final bool isFavorite;
   final VoidCallback onTap;
   final VoidCallback onFavoriteTap;
+  final double imageHeight;
 
   @override
   Widget build(BuildContext context) {
     return Card(
+      margin: EdgeInsets.zero,
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onTap,
@@ -31,7 +34,7 @@ class RecipeCard extends StatelessWidget {
               children: <Widget>[
                 RecipeImage(
                   recipe: recipe,
-                  height: 76,
+                  height: imageHeight,
                   iconSize: 40,
                   useThumbnail: true,
                 ),
@@ -62,75 +65,82 @@ class RecipeCard extends StatelessWidget {
                 children: <Widget>[
                   Text(
                     recipe.title,
-                    style: Theme.of(context)
-                        .textTheme
-                        .titleMedium
-                        ?.copyWith(fontWeight: FontWeight.bold),
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.bold,
+                          height: 1.45,
+                        ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
                   const SizedBox(height: 4),
-                  Wrap(
-                    spacing: 10,
-                    runSpacing: 4,
+                  Row(
                     children: <Widget>[
-                      _MetaChip(
-                        icon: Icons.schedule,
-                        text: "${recipe.minutes} دقيقة",
+                      Flexible(
+                        child: _MetaChip(
+                          icon: Icons.schedule,
+                          text: "${recipe.minutes} دقيقة",
+                        ),
                       ),
-                      _MetaChip(
-                        icon: Icons.local_fire_department,
-                        text: "${recipe.calories} سعر",
+                      const SizedBox(width: 10),
+                      Flexible(
+                        child: _MetaChip(
+                          icon: Icons.local_fire_department,
+                          text: "${recipe.calories} سعر",
+                        ),
                       ),
                     ],
                   ),
                   if (recipe.tags.isNotEmpty) ...<Widget>[
                     const SizedBox(height: 4),
-                    Wrap(
-                      spacing: 4,
-                      runSpacing: 4,
+                    Row(
                       children: <Widget>[
-                        for (final String tag in recipe.tags.take(2))
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 6,
-                              vertical: 2,
-                            ),
-                            decoration: BoxDecoration(
-                              color: Theme.of(context)
-                                  .colorScheme
-                                  .secondaryContainer,
-                              borderRadius: BorderRadius.circular(999),
-                            ),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: <Widget>[
-                                Icon(
-                                  Icons.local_offer,
-                                  size: 12,
-                                  color: Theme.of(context)
-                                      .colorScheme
-                                      .onSecondaryContainer,
-                                ),
-                                const SizedBox(width: 3),
-                                Flexible(
-                                  child: Text(
-                                    tag,
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .labelSmall
-                                        ?.copyWith(
-                                          color: Theme.of(context)
-                                              .colorScheme
-                                              .onSecondaryContainer,
-                                        ),
+                        for (int i = 0;
+                            i < recipe.tags.take(2).length;
+                            i++) ...<Widget>[
+                          if (i > 0) const SizedBox(width: 4),
+                          Flexible(
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 6,
+                                vertical: 4,
+                              ),
+                              decoration: BoxDecoration(
+                                color: Theme.of(context)
+                                    .colorScheme
+                                    .secondaryContainer,
+                                borderRadius: BorderRadius.circular(999),
+                              ),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: <Widget>[
+                                  Icon(
+                                    Icons.local_offer,
+                                    size: 12,
+                                    color: Theme.of(context)
+                                        .colorScheme
+                                        .onSecondaryContainer,
                                   ),
-                                ),
-                              ],
+                                  const SizedBox(width: 3),
+                                  Flexible(
+                                    child: Text(
+                                      recipe.tags[i],
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .labelSmall
+                                          ?.copyWith(
+                                            color: Theme.of(context)
+                                                .colorScheme
+                                                .onSecondaryContainer,
+                                          ),
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
+                        ],
                       ],
                     ),
                   ],
@@ -163,7 +173,7 @@ class _MetaChip extends StatelessWidget {
             text,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: TextStyle(color: color, fontSize: 13),
+            style: TextStyle(color: color, fontSize: 13, height: 1.55),
           ),
         ),
       ],

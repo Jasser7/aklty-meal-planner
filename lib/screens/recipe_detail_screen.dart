@@ -188,6 +188,7 @@ class RecipeDetailScreen extends StatelessWidget {
                   const SizedBox(height: 12),
                   Wrap(
                     spacing: 8,
+                    runSpacing: 8,
                     children: <Widget>[
                       for (int i = 0; i < kWeekDays.length; i++)
                         ChoiceChip(
@@ -200,6 +201,7 @@ class RecipeDetailScreen extends StatelessWidget {
                   const SizedBox(height: 12),
                   Wrap(
                     spacing: 8,
+                    runSpacing: 8,
                     children: <Widget>[
                       for (final String value in MealSlot.all)
                         ChoiceChip(

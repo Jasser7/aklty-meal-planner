@@ -3,7 +3,7 @@ import "package:flutter/material.dart";
 import "../data/recipes_data.dart";
 import "../models/recipe.dart";
 import "../state/app_state.dart";
-import "../widgets/recipe_card.dart";
+import "../widgets/recipe_grid.dart";
 import "recipe_detail_screen.dart";
 
 /// شاشة الوصفات مع بحث بالاسم أو المكونات وفلترة بالتصنيف.
@@ -47,11 +47,12 @@ class _RecipesScreenState extends State<RecipesScreen> {
             ),
           ),
         ),
-        SizedBox(
-          height: 48,
-          child: ListView(
-            scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(horizontal: 12),
+        // صفوف الفلترة من غير ارتفاع ثابت: الشيبس بتاخد ارتفاعها
+        // الطبيعي مع خط Cairo وحجم خط المستخدم، والصف بيتمدد معاها.
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+          child: Row(
             children: <Widget>[
               _categoryChip(null, "الكل"),
               for (final String category in RecipeCategory.all)
@@ -59,11 +60,10 @@ class _RecipesScreenState extends State<RecipesScreen> {
             ],
           ),
         ),
-        SizedBox(
-          height: 48,
-          child: ListView(
-            scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(horizontal: 12),
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+          child: Row(
             children: <Widget>[
               _tagChip(null, "كل اللمحات"),
               for (final String tag in RecipeTag.all) _tagChip(tag, tag),
@@ -73,33 +73,20 @@ class _RecipesScreenState extends State<RecipesScreen> {
         Expanded(
           child: recipes.isEmpty
               ? const Center(child: Text("مفيش وصفات مطابقة، جرّب كلمة تانية"))
-              : GridView.builder(
-                  padding: const EdgeInsets.all(16),
-                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 2,
-                    crossAxisSpacing: 12,
-                    mainAxisSpacing: 12,
-                    childAspectRatio: 0.64,
-                  ),
-                  itemCount: recipes.length,
-                  itemBuilder: (BuildContext context, int index) {
-                    final Recipe recipe = recipes[index];
-                    return RecipeCard(
-                      recipe: recipe,
-                      isFavorite: widget.state.isFavorite(recipe.id),
-                      onFavoriteTap: () =>
-                          widget.state.toggleFavorite(recipe.id),
-                      onTap: () {
-                        Navigator.of(context).push(
-                          MaterialPageRoute<void>(
-                            builder: (BuildContext context) =>
-                                RecipeDetailScreen(
-                              recipe: recipe,
-                              state: widget.state,
-                            ),
-                          ),
-                        );
-                      },
+              : RecipeGrid(
+                  recipes: recipes,
+                  isFavorite: (Recipe recipe) =>
+                      widget.state.isFavorite(recipe.id),
+                  onFavoriteTap: (Recipe recipe) =>
+                      widget.state.toggleFavorite(recipe.id),
+                  onTap: (Recipe recipe) {
+                    Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (BuildContext context) => RecipeDetailScreen(
+                          recipe: recipe,
+                          state: widget.state,
+                        ),
+                      ),
                     );
                   },
                 ),
@@ -110,7 +97,7 @@ class _RecipesScreenState extends State<RecipesScreen> {
 
   Widget _tagChip(String? value, String label) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
       child: ChoiceChip(
         avatar: value == null ? null : const Icon(Icons.local_offer, size: 16),
         label: Text(label),
@@ -122,7 +109,7 @@ class _RecipesScreenState extends State<RecipesScreen> {
 
   Widget _categoryChip(String? value, String label) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
       child: ChoiceChip(
         label: Text(label),
         selected: _category == value,

@@ -89,13 +89,14 @@ class PlanScreen extends StatelessWidget {
                             const SizedBox(width: 8),
                             Chip(
                               label: const Text("النهاردة"),
-                              visualDensity: VisualDensity.compact,
+                              visualDensity: VisualDensity.standard,
                               side: BorderSide.none,
                               backgroundColor: colorScheme.primary,
                               labelStyle: TextStyle(
                                 color: colorScheme.onPrimary,
                                 fontSize: 12,
                                 fontWeight: FontWeight.bold,
+                                height: 1.65,
                               ),
                             ),
                           ],

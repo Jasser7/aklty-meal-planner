@@ -2,7 +2,7 @@ import "package:flutter/material.dart";
 
 import "../models/recipe.dart";
 import "../state/app_state.dart";
-import "../widgets/recipe_card.dart";
+import "../widgets/recipe_grid.dart";
 import "recipe_detail_screen.dart";
 
 /// الوصفات المفضلة.
@@ -46,29 +46,16 @@ class FavoritesScreen extends StatelessWidget {
         ),
       );
     }
-    return GridView.builder(
-      padding: const EdgeInsets.all(16),
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 2,
-        crossAxisSpacing: 12,
-        mainAxisSpacing: 12,
-        childAspectRatio: 0.82,
-      ),
-      itemCount: favorites.length,
-      itemBuilder: (BuildContext context, int index) {
-        final Recipe recipe = favorites[index];
-        return RecipeCard(
-          recipe: recipe,
-          isFavorite: true,
-          onFavoriteTap: () => state.toggleFavorite(recipe.id),
-          onTap: () {
-            Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (BuildContext context) =>
-                    RecipeDetailScreen(recipe: recipe, state: state),
-              ),
-            );
-          },
+    return RecipeGrid(
+      recipes: favorites,
+      isFavorite: (Recipe recipe) => true,
+      onFavoriteTap: (Recipe recipe) => state.toggleFavorite(recipe.id),
+      onTap: (Recipe recipe) {
+        Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (BuildContext context) =>
+                RecipeDetailScreen(recipe: recipe, state: state),
+          ),
         );
       },
     );
