@@ -111,5 +111,12 @@ remaining recipes. Match caveats are explicit — none is the exact dish:
 | مهلبية قمر الدين | muhallabia milk pudding pistachio | Close (white milk-pudding glasses with pistachio and rose; qamar eldin pudding is apricot-orange, this is the white muhallabia) | https://images.pexels.com/photos/20692141/pexels-photo-20692141.jpeg?auto=compress&cs=tinysrgb&w=800 | https://www.pexels.com/photo/20692141/ | Pexels free license |
 | بلح الشام | churros fried dough sticks | Close (ridged fried dough fingers on a strainer, same piped shape; longer than balah el sham and shown before syrup soaking, no syrup gloss) | https://images.pexels.com/photos/3774212/pexels-photo-3774212.jpeg?auto=compress&cs=tinysrgb&w=800 | https://www.pexels.com/photo/churros-on-stainless-steel-strainer-3774212/ | Pexels free license |
 
-Final coverage: **30/30 recipes have photos** (27 previous + these 3),
-bundled in `assets/images/recipes/<id>.jpg`, each ≤50 KiB.
+Coverage: **30/30 recipes have a photo URL and a local asset path**
+(27 previous + these 3), each file ≤50 KiB. Honest status as of
+2026-12-18: **27 photo files are in the GitHub repo** under
+`assets/images/recipes/`; the last 3 — `eggs-basturma.jpg`,
+`qamar-eldin-pudding.jpg`, `balah-el-sham.jpg` — exist locally with
+the same compression but are **pending manual upload** to the repo
+(binary files cannot be pushed by the publishing connector). Until
+they are uploaded, those three recipes load their network image via
+the asset → network → placeholder fallback.

@@ -210,12 +210,16 @@ void main() {
     expect(withPhotos, 30);
   });
 
-  // ملفات الصور ثنائيات ما بتترفعش بأداة النشر، ففي المستودع المجلد
-  // فيه .gitkeep بس. فحص وجود الملفات وأحجامها بيشتغل بس لما الصور
-  // موجودة فعليًا على القرص، وبيتخطى بسبب واضح غير كده.
-  final bool photoFilesPresent = Directory("assets/images/recipes")
-      .listSync()
-      .any((FileSystemEntity e) => e.path.endsWith(".jpg"));
+  // ملفات الصور ثنائيات ما بتترفعش بأداة النشر، فالمستودع ممكن
+  // يكون ناقص صور لسه ما اترفعتش يدويًا (حاليًا 27 من 30 موجودة،
+  // و3 مستنية الرفع). فحص وجود الملفات وأحجامها بيشتغل بس لما
+  // الـ30 كلهم موجودين فعليًا على القرص، وبيتخطى بسبب واضح بيسمّي
+  // الملفات الناقصة غير كده — مش بيفشل على نقص معروف ومُعلن.
+  final List<String> missingPhotoFiles = <String>[
+    for (final Recipe recipe in kRecipes)
+      if (recipe.imageUrl != null && !File(recipe.imageAssetPath!).existsSync())
+        recipe.imageAssetPath!,
+  ];
   test(
     "ملفات صور الوصفات المحلية موجودة ومضغوطة",
     () {
@@ -231,9 +235,10 @@ void main() {
       }
       expect(totalBytes, lessThan(1550 * 1024));
     },
-    skip: photoFilesPresent
+    skip: missingPhotoFiles.isEmpty
         ? false
-        : "ملفات الصور مش موجودة على القرص (نسخة المستودع فيها .gitkeep بس)",
+        : "صور لسه ما اترفعتش يدويًا للمستودع ومستنية الرفع: "
+            "${missingPhotoFiles.join('، ')}",
   );
 
   testWidgets("غياب الصورة المحلية وفشل الرابط بيرجع للترويسة الملونة",
