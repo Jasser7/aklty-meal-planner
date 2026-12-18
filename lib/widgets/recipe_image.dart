@@ -7,6 +7,11 @@ import "../theme/app_theme.dart";
 /// الأصل المحلي أولًا، وبعده رابط Pexels، وبعده الترويسة الملونة
 /// والأيقونة. كده لو ملفات الصور مش موجودة في نسخة منشورة،
 /// التطبيق بيكمل عادي ومش بيقع.
+///
+/// الترويسة الملونة مرسومة دايمًا في الخلفية تحت الصورة، فحتى لو
+/// الأصل المحلي غايب والرابط فشل أو علّق في التحميل، المساحة عمرها
+/// ما بتظهر فاضية — وده كان بيحصل في شاشة التفاصيل في النسخة
+/// المنشورة من غير ملفات الصور.
 class RecipeImage extends StatelessWidget {
   const RecipeImage({
     super.key,
@@ -29,61 +34,53 @@ class RecipeImage extends StatelessWidget {
     final String? imageUrl =
         useThumbnail ? recipe.thumbnailImageUrl : recipe.imageUrl;
     final String? assetPath = recipe.imageAssetPath;
-    final Widget placeholder = _placeholder();
 
-    final Widget networkOrPlaceholder = imageUrl == null
-        ? placeholder
+    // بديل الشبكة: لو الرابط فشل، بنرجع لصندوق شفاف فوق الترويسة
+    // الملونة اللي في الخلفية، فالنتيجة النهائية هي الترويسة نفسها.
+    final Widget networkImage = imageUrl == null
+        ? const SizedBox.expand()
         : Image.network(
             imageUrl,
             height: height,
             width: double.infinity,
             fit: BoxFit.cover,
             semanticLabel: "صورة ${recipe.title}",
-            loadingBuilder: (
-              BuildContext context,
-              Widget child,
-              ImageChunkEvent? loadingProgress,
-            ) {
-              if (loadingProgress == null) return child;
-              return placeholder;
-            },
             errorBuilder: (
               BuildContext context,
               Object error,
               StackTrace? stackTrace,
             ) {
-              return placeholder;
+              return const SizedBox.expand();
+            },
+          );
+
+    final Widget foreground = assetPath == null
+        ? networkImage
+        : Image.asset(
+            assetPath,
+            height: height,
+            width: double.infinity,
+            fit: BoxFit.cover,
+            semanticLabel: "صورة ${recipe.title}",
+            errorBuilder: (
+              BuildContext context,
+              Object error,
+              StackTrace? stackTrace,
+            ) {
+              return networkImage;
             },
           );
 
     return SizedBox(
       height: height,
       width: double.infinity,
-      child: assetPath == null
-          ? networkOrPlaceholder
-          : Image.asset(
-              assetPath,
-              height: height,
-              width: double.infinity,
-              fit: BoxFit.cover,
-              semanticLabel: "صورة ${recipe.title}",
-              frameBuilder: (
-                BuildContext context,
-                Widget child,
-                int? frame,
-                bool wasSynchronouslyLoaded,
-              ) {
-                if (wasSynchronouslyLoaded || frame != null) return child;
-                return placeholder;
-              },
-              errorBuilder: (
-                BuildContext context,
-                Object error,
-                StackTrace? stackTrace,
-              ) {
-                return networkOrPlaceholder;
-              },
-            ),
+      child: Stack(
+        fit: StackFit.expand,
+        children: <Widget>[
+          _placeholder(),
+          foreground,
+        ],
+      ),
     );
   }
 
