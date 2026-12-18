@@ -99,3 +99,17 @@ again on Pexels during integration:
 Final coverage: **27/30 recipes have photos**. The three placeholder-only
 recipes are بيض بالبسطرمة, مهلبية قمر الدين, and بلح الشام, because no
 correct-dish Pexels photo was found for them.
+
+## Last three recipes (added 2026-12-18 at owner's request)
+
+Broader searches found close honest matches on Pexels for the three
+remaining recipes. Match caveats are explicit — none is the exact dish:
+
+| Arabic name | English search term | Match | Image URL | Source page | License |
+|---|---|---|---|---|---|
+| بيض بالبسطرمة | sucuklu yumurta (Turkish eggs with cured sausage) | Close (fried eggs with cured-meat slices in a copper pan; sucuk rather than basturma, Turkish tea/bread in frame) | https://images.pexels.com/photos/29050588/pexels-photo-29050588.jpeg?auto=compress&cs=tinysrgb&w=800 | https://www.pexels.com/photo/29050588/ | Pexels free license |
+| مهلبية قمر الدين | muhallabia milk pudding pistachio | Close (white milk-pudding glasses with pistachio and rose; qamar eldin pudding is apricot-orange, this is the white muhallabia) | https://images.pexels.com/photos/20692141/pexels-photo-20692141.jpeg?auto=compress&cs=tinysrgb&w=800 | https://www.pexels.com/photo/20692141/ | Pexels free license |
+| بلح الشام | churros fried dough sticks | Close (ridged fried dough fingers on a strainer, same piped shape; longer than balah el sham and shown before syrup soaking, no syrup gloss) | https://images.pexels.com/photos/3774212/pexels-photo-3774212.jpeg?auto=compress&cs=tinysrgb&w=800 | https://www.pexels.com/photo/churros-on-stainless-steel-strainer-3774212/ | Pexels free license |
+
+Final coverage: **30/30 recipes have photos** (27 previous + these 3),
+bundled in `assets/images/recipes/<id>.jpg`, each ≤50 KiB.

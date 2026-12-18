@@ -6,22 +6,10 @@ import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
 
 void main() {
-  const Set<String> noPhotoRecipeIds = <String>{
-    "eggs-basturma",
-    "qamar-eldin-pudding",
-    "balah-el-sham",
-  };
-
-  test("كل وصفة ليها صورة Pexels صحيحة أو من الوصفات المعروفة بلا صورة", () {
+  test("كل وصفة ليها صورة Pexels صحيحة", () {
     expect(kRecipes, hasLength(30));
 
     for (final Recipe recipe in kRecipes) {
-      if (noPhotoRecipeIds.contains(recipe.id)) {
-        expect(recipe.imageUrl, isNull, reason: recipe.title);
-        expect(recipe.thumbnailImageUrl, isNull, reason: recipe.title);
-        continue;
-      }
-
       final Uri? uri = Uri.tryParse(recipe.imageUrl ?? "");
       expect(uri, isNotNull, reason: recipe.title);
       expect(uri!.scheme, "https", reason: recipe.title);
@@ -36,7 +24,7 @@ void main() {
 
     expect(
       kRecipes.where((Recipe recipe) => recipe.imageUrl != null),
-      hasLength(27),
+      hasLength(30),
     );
   });
 

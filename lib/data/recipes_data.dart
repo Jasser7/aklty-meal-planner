@@ -541,6 +541,8 @@ const List<Recipe> kRecipes = <Recipe>[
     difficulty: "سهلة",
     servings: 2,
     colorValue: 0xFFAD1457,
+    imageUrl:
+        "https://images.pexels.com/photos/29050588/pexels-photo-29050588.jpeg?auto=compress&cs=tinysrgb&w=800",
     secretTip:
         "البسطرمة تتشوح ثواني بس في السمنة، لأنها لو قعدت على النار هتنشف وملحها هيزيد.",
     tags: <String>[RecipeTag.quick],
@@ -937,6 +939,8 @@ const List<Recipe> kRecipes = <Recipe>[
     difficulty: "سهلة",
     servings: 6,
     colorValue: 0xFFFB8C00,
+    imageUrl:
+        "https://images.pexels.com/photos/20692141/pexels-photo-20692141.jpeg?auto=compress&cs=tinysrgb&w=800",
     secretTip:
         "قمر الدين يتنقع ويتصفى كويس قبل النشا، عشان المهلبية تطلع ناعمة وطعم المشمش واضح مش تقيل.",
     tags: <String>[RecipeTag.ramadanDesserts, RecipeTag.light],
@@ -965,6 +969,8 @@ const List<Recipe> kRecipes = <Recipe>[
     difficulty: "متوسطة",
     servings: 6,
     colorValue: 0xFFA1887F,
+    imageUrl:
+        "https://images.pexels.com/photos/3774212/pexels-photo-3774212.jpeg?auto=compress&cs=tinysrgb&w=800",
     secretTip:
         "يتشكل في زيت بارد وبعدين النار تعلى بالتدريج، كده يستوي من جوه ويقرمش من بره من غير ما يفرقع.",
     tags: <String>[RecipeTag.ramadanDesserts, RecipeTag.gathering],

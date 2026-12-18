@@ -192,8 +192,8 @@ void main() {
   }
 
   // العقد دايمًا: كل وصفة بصورة ليها مسار أصل محلي سليم الشكل،
-  // والتلاتة بلا صورة بلا أصل. ده بيعدي محليًا وفي المستودع.
-  test("عقد مسارات صور الوصفات: 27 بصورة و3 بلا صورة", () {
+  // كل الـ30 وصفة ليها صورة. ده بيعدي محليًا وفي المستودع.
+  test("عقد مسارات صور الوصفات: 30 وصفة بصورة", () {
     int withPhotos = 0;
     for (final Recipe recipe in kRecipes) {
       if (recipe.imageUrl == null) {
@@ -207,7 +207,7 @@ void main() {
         reason: recipe.title,
       );
     }
-    expect(withPhotos, 27);
+    expect(withPhotos, 30);
   });
 
   // ملفات الصور ثنائيات ما بتترفعش بأداة النشر، ففي المستودع المجلد
@@ -229,7 +229,7 @@ void main() {
         expect(bytes, lessThanOrEqualTo(50 * 1024), reason: recipe.title);
         totalBytes += bytes;
       }
-      expect(totalBytes, lessThan(1350 * 1024));
+      expect(totalBytes, lessThan(1550 * 1024));
     },
     skip: photoFilesPresent
         ? false
