@@ -42,5 +42,5 @@ _flutter.buildConfig = {"engineRevision":"95122026668d749d712dbdb069255e7385e502
 
 _flutter.loader.load({
   config: { canvasKitBaseUrl: new URL("canvaskit/", document.baseURI).href },
-  serviceWorkerSettings: { serviceWorkerVersion: "2150992338" /* Flutter's service worker is deprecated and will be removed in a future Flutter release. */ }
+  serviceWorkerSettings: { serviceWorkerVersion: "3868470837" /* Flutter's service worker is deprecated and will be removed in a future Flutter release. */ }
 });
